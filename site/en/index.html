@@ -182,10 +182,10 @@ main mark.hit { outline: 2px solid var(--accent); }
 
 <h3 id="signin">Signing in and the menu</h3>
 <p>Staff sign in at <code>/admin/login</code> with email and password. After sign-in each person lands on their own starting page: waiters on the POS table board, cashiers on <b>Today</b>, engineers on <b>Maintenance</b>, therapists on the <b>Spa</b> schedule, managers and administrators on the <b>Dashboard</b>.</p>
-<p>The left menu has seven groups: <b>Front desk, Rooms, Restaurant, Spa, Gym &amp; lighting, Staff, Reports</b>. On a desktop, hover a group to open it; under a thin divider each group lists its own <b>Settings</b> links. On a tablet or phone the groups open with a tap.</p>
+<p>The left menu has seven groups: <b>Front desk, Rooms, Restaurant, Spa, Gym &amp; lighting, Staff, Reports</b>. On a desktop, hover a group to open it; under a thin divider each group lists its own <b>Settings</b> links. On a tablet or phone the groups open with a tap. Under the hotel's name the menu shows your role: <i>Waiter</i>, <i>Cashier</i>, <i>Manager</i> or <i>Admin</i>.</p>
 <figure><img src="../img/i-nav-flyout.jpg" width="1280" height="800" alt="Admin menu with the Front desk group open" loading="lazy"><figcaption><b>Menu.</b> Hovering <span class="ui">Front desk</span> opens its links; <span class="ui">Guest emails</span> sits under the group's Settings divider.</figcaption></figure>
 <div class="grid2">
-<figure><img src="../img/r-waiter-denied.jpg" width="1280" height="800" alt="Not available for your role page" loading="lazy"><figcaption>A waiter who opens a booking link gets this page, with a button back to their own work.</figcaption></figure>
+<figure><img src="../img/r-waiter-denied.jpg" width="1280" height="800" alt="Not available for your role page" loading="lazy"><figcaption>A waiter who opens a booking link gets this page, with a button back to their own starting page (<i>Go to POS</i>, <i>Go to Today</i> and so on). A mistyped address gets the same kind of button.</figcaption></figure>
 <figure><img src="../img/a-account.jpg" width="1280" height="800" alt="Account page" loading="lazy"><figcaption><b>Account</b> (click your email at the bottom of the menu): change your own password.</figcaption></figure>
 </div>
 <ul>
@@ -214,8 +214,9 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>If the room is not marked clean, a dialog says so. Press <span class="ui">Check in anyway</span> if the guest accepts, or <span class="ui">Back</span> to wait for housekeeping.</li>
   <li>The card moves to <b>In-house</b>. The check-in is recorded in the booking's history.</li>
 </ol>
+<p><b>The room is still occupied.</b> If another guest is still checked into the arrival's room (overdue, or due out today and not checked out yet), the card says so before you press anything: <i>Room T-202 is occupied: ... is still checked in, past check-out</i>, with a link to that guest's booking. This is not a warning you can override: check that guest out, or move the arrival to another room, and then check in. The dialog repeats the sentence and, if you press <span class="ui">Check in</span> anyway, shows why it was refused.</p>
 <figure class="half"><img src="../img/i-checkin-dialog.jpg" width="1280" height="800" alt="Check-in dialog warning that the room is not clean" loading="lazy"><figcaption>A warning, not a block: the person at the desk decides.</figcaption></figure>
-<p>Check-in is refused for a cancelled booking, before the arrival date, and when the guest is already checked in. A booking with no room assigned cannot be checked in until a room is chosen. A prepaid (PAID) booking checks in like any other.</p>
+<p>Check-in is refused for a cancelled booking, before the arrival date, when the guest is already checked in, and while another guest is still checked into the room. A booking with no room assigned cannot be checked in until a room is chosen. A prepaid (PAID) booking checks in like any other.</p>
 <h4>Check out</h4>
 <ol class="steps">
   <li>Press <span class="ui">Check out</span> on the guest's card.</li>
@@ -228,12 +229,12 @@ main mark.hit { outline: 2px solid var(--accent); }
 
 <h3 id="calendar">Booking calendar</h3>
 <p><b>Front desk → Calendar</b> shows every physical room as a row and every night as a column. The number under each room type is how many rooms of that type are still free that night. A dot next to a room number means the room is not clean.</p>
-<figure><img src="../img/a-calendar.jpg" width="1280" height="968" alt="Booking calendar" loading="lazy"><figcaption><b>Calendar.</b> Bars are bookings: dark for confirmed, green for room paid, lighter for tentative bookings; a striped coral bar is a guest overdue. <span class="ui">Unassigned</span> collects bookings of that type without a room.</figcaption></figure>
+<figure><img src="../img/a-calendar.jpg" width="1280" height="968" alt="Booking calendar" loading="lazy"><figcaption><b>Calendar.</b> Bars are bookings: dark for confirmed, green for room paid, lighter for tentative bookings; a striped coral bar is a guest overdue; an arrival into the same room is drawn on a second line of that row, so both are visible. <span class="ui">Unassigned</span> collects bookings of that type without a room.</figcaption></figure>
 <ul>
   <li><b>Period:</b> <span class="ui">← Prev</span>, <span class="ui">Today</span>, <span class="ui">Next →</span>, the quick picks (<i>This month</i>, <i>Next 3 months</i>, <i>Year</i>), or type <i>From</i> and <i>To</i> and press <span class="ui">Apply</span>. Up to 366 days at once.</li>
-  <li><b>Density</b> makes columns wider or narrower. Dragging needs columns wide enough to hit a night exactly (44 px a day or more). The width is remembered in the browser: if it was once set narrow, dragging stays off and a notice above the grid says so; <span class="ui">Make columns wider</span> turns it back on.</li>
+  <li><b>Density</b> makes columns wider or narrower. When the days shown do not fill the screen, the columns stretch to fill it, so the density you set is the smallest width. Dragging needs columns wide enough to hit a night exactly (44 px a day or more). The width is remembered in the browser: if it was once set narrow, dragging stays off and a notice above the grid says so; <span class="ui">Make columns wider</span> turns it back on.</li>
   <li><b>Create:</b> drag across free nights on a room's row, or click a free cell, to open the new-booking form.</li>
-  <li><b>Change dates:</b> drag a bar's edge. <b>Move:</b> drag the whole bar to another room or date. A drop on another booking in a different room offers a <b>swap</b> of the two rooms (same room type only). Every drag asks for confirmation and shows the new price first.</li>
+  <li><b>Change dates:</b> drag a bar's edge. <b>Move:</b> drag the whole bar to another room or date. A drop on another booking in a different room offers a <b>swap</b> of the two rooms (same room type only). Every drag asks for confirmation and shows the new price first. Rows keep their height while you drag, so a bar can pass over occupied rooms to reach a free one.</li>
   <li><b>Move a guest to another room without changing dates:</b> drop the bar on another room's row at the same dates. If the guest is already in the house, or the room is of another type, the <b>Relocate</b> dialog opens instead of a plain move: the move starts today (or on the first night, for a guest arriving today), nights already slept stay in the old room, and you choose the rate before confirming. Nothing is written until you confirm.</li>
   <li><b>Open:</b> double-click a bar (tap on a touchscreen) to open the booking panel.</li>
 </ul>
@@ -246,7 +247,7 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>A stay is at most 90 nights.</li>
   <li>A booking that starts before today (back entry) needs a MANAGER.</li>
   <li>More guests than the room's capacity is accepted from staff with a warning (an extra bed is real). The website refuses it.</li>
-  <li><b>Set price manually</b> (MANAGER and above): type a negotiated total for the whole stay. The server spreads it over the nights and the history records both the typed and the rate-plan price. A cashier does not see this link.</li>
+  <li><b>Set price manually</b> (MANAGER and above): type a negotiated total for the whole stay. The big figure at the top of the form then shows the price you typed, with <i>Rate plan ฿X</i> beside it. The server spreads your total over the nights and the history records both the typed and the rate-plan price. A cashier does not see this link.</li>
   <li><b>Booking status</b>: choose <i>Tentative</i> or <i>Confirmed</i> (Confirmed is preselected). It can be changed later in the status form. Room paid and Cancelled are not available when creating.</li>
   <li><b>Notes</b> (optional, up to 1000 characters): airport pickup, allergies, special requests. They are for staff only and are never shown to the guest.</li>
   <li>Purpose <i>Complimentary</i> or <i>House use</i> marks a free or staff stay for the reports.</li>
@@ -272,7 +273,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ul>
   <li><b>Dates &amp; room → Change:</b> new dates or another room. <span class="ui">Preview price</span> shows the server's new total before you confirm.</li>
   <li><b>Prices are frozen per night.</b> The price agreed for a night stays. Extending a stay prices only the new nights at today's rates; earlier nights keep their price. <span class="ui">Reprice to current rates</span> is a separate, explicit action, and only for nights from today on.</li>
-  <li><b>Relocate to another room:</b> move the guest from a chosen date, to the same or another room type. The date can be today, and for a guest arriving today it can be the first night: then the whole stay moves to the new room. A later date splits the stay in two room segments (nights before it stay in the old room; <span class="ui">Undo this relocation</span> restores the original room and prices). A CASHIER can start a move from today at the earliest; a manager can also pick an earlier night. Everyone who can move a guest chooses the physical room too, and a guest who is in the house must be given one (<i>A checked-in guest needs a room</i>). A guest already in the house leaves the old room marked dirty at once.
+  <li><b>Relocate to another room:</b> move the guest from a chosen date, to the same or another room type. The date can be today, and for a guest arriving today it can be the first night: then the whole stay moves to the new room. A later date splits the stay in two room segments (nights before it stay in the old room; <span class="ui">Undo this relocation</span> restores the original room and prices). A CASHIER can start a move from today at the earliest; a manager can also pick an earlier night. Everyone who can move a guest chooses the physical room too, and a guest who is in the house must be given one (<i>A checked-in guest needs a room</i>). A guest already in the house leaves the old room marked dirty at once. A move to another room of the <b>same type</b> only needs that room to be free: it works even when the type as a whole is overbooked (for example by overdue guests).
     <ul>
       <li><b>Same room type:</b> the price does not change (<i>Same room type – price unchanged</i>).</li>
       <li><b>Another room type:</b> the preview shows the current total, the new total and the difference for each choice. <span class="ui">Apply new rate</span> prices the moved nights at the new room type's rate from today (a paid upgrade or downgrade). <span class="ui">Keep original rate</span> keeps the agreed price of the moved nights, a hand-typed price included (a complimentary upgrade, or a move the hotel caused). Only a manager can keep the original rate; a cashier does not see that choice, only a note saying so. The room list marks rooms that are taken on the moved nights (with the reason) and leaves out the room the guest is in now; the server still has the last word when you apply. Nights already slept are never repriced.</li>
@@ -417,7 +418,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 </div>
 <ul>
   <li><b>Card</b> records a card payment. Sunset is not connected to the card terminal; the cashier confirms the terminal approved it.</li>
-  <li><b>Room</b> charges the order to a guest's folio. Search by guest name; only guests currently checked in are offered (an overdue guest is still checked in). The guest pays it at check-out.</li>
+  <li><b>Room</b> charges the order to a guest's folio. Search by guest name; only guests currently checked in are offered (an overdue guest is still checked in). Nobody is selected until you <b>tap a guest</b>, even when the search finds only one; an order that already belongs to a guest (a spa bill) opens with that guest selected. The guest pays it at check-out.</li>
   <li>A closed order prints a guest receipt on the cashier printer, if one is set up.</li>
   <li>An order is paid once, in full. Splitting a bill into several payments is not supported.</li>
 </ul>
@@ -456,7 +457,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p>Kitchen tickets, bar tickets, pre-bills, receipts and Z-reports go to network printers. Each department (Kitchen, Bar, Cashier) has at most one active printer.</p>
 <ul>
   <li>Printing never stops the work. If a printer does not answer, the job waits in the queue and is retried automatically (5 attempts by default), then marked <b>Failed</b>.</li>
-  <li><b>Not printed</b> = Failed + Pending. The banner on the tables board and the queue's default tab use this one rule.</li>
+  <li><b>Not printed</b> = Failed + Pending. The banner on the tables board and the queue's default tab use this one rule. A waiter or cashier sees only kitchen tickets, bar tickets and pre-bills, and their banner says so (<i>25 kitchen, bar and pre-bill jobs not printed</i>); a manager's number also counts receipts, Z-reports and test pages.</li>
   <li><span class="ui">Retry</span> sends exactly the document that was queued, not a fresh one. Fix the printer first if its address changed. <span class="ui">Dismiss</span> hides a job you have dealt with.</li>
 </ul>
 <figure><img src="../img/a-print-queue.jpg" width="1280" height="977" alt="Print queue" loading="lazy"><figcaption><b>Print queue</b>: filter by status and station; the reason for each failure is shown in coral.</figcaption></figure>
