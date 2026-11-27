@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "id": "2026-11-28",
+   "date": "2026-11-28",
+   "title": {
+    "en": "28 November 2026",
+    "th": "28 พฤศจิกายน 2026"
+   },
+   "summary": {
+    "en": "Directors get a Telegram message when the staff manual's What's new is updated.",
+    "th": "ผู้บริหารได้รับข้อความ Telegram เมื่อหน้า \"มีอะไรใหม่\" ของคู่มือพนักงานมีการอัปเดต (ภาษาไทยรอเจ้าของภาษาตรวจ)"
+   },
+   "page": {
+    "en": "en/updates/2026-11-28.html",
+    "th": "th/updates/2026-11-28.html"
+   }
+  },
+  {
+   "id": "2026-11-23-week",
+   "date": "2026-11-23",
+   "title": {
+    "en": "Week of 23 November 2026",
+    "th": "สัปดาห์ที่ 23 พฤศจิกายน 2026"
+   },
+   "summary": {
+    "en": "No check-in into a room that is still occupied, moves inside an overbooked room type, calendar fixes for overdue guests, width and dragging, charge to room picks nobody by itself.",
+    "th": "เช็คอินเข้าห้องที่ยังมีแขกไม่ได้, ย้ายห้องในประเภทที่จองเกินได้, แก้ปฏิทินเรื่องแขกเลยกำหนด ความกว้าง และการลาก, ลงบัญชีห้องไม่เลือกแขกให้เอง (ภาษาไทยรอเจ้าของภาษาตรวจ)"
+   },
+   "page": {
+    "en": "en/updates/2026-11-23-week.html",
+    "th": "th/updates/2026-11-23-week.html"
+   }
+  },
+  {
+   "id": "2026-11-16-week",
+   "date": "2026-11-16",
+   "title": {
+    "en": "Week of 16 November 2026",
+    "th": "สัปดาห์ที่ 16 พฤศจิกายน 2026"
+   },
+   "summary": {
+    "en": "Booking tracker and Future bookings reports, Tentative/Confirmed and booking notes, moving a guest to another room from today with a choice of rate, a paid room that reopens when its price grows, one money format.",
+    "th": "รายงาน Booking tracker และ Future bookings, Tentative/Confirmed และบันทึกในการจอง, ย้ายแขกไปห้องอื่นตั้งแต่วันนี้พร้อมเลือกอัตราราคา, ห้องที่ชำระแล้วเปิดใหม่เมื่อราคาสูงขึ้น, รูปแบบจำนวนเงินเดียว (ภาษาไทยรอเจ้าของภาษาตรวจ)"
+   },
+   "page": {
+    "en": "en/updates/2026-11-16-week.html",
+    "th": "th/updates/2026-11-16-week.html"
+   }
+  }
+ ]
+}

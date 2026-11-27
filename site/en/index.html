@@ -590,6 +590,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><td>Evening reminder</td><td>Employees who switched it on</td><td>18:00 the evening before a working day.</td></tr>
 <tr><td>Morning summary</td><td>Directors</td><td>08:00.</td></tr>
 <tr><td>Therapist morning message</td><td>Therapists who switched it on</td><td>On a day with procedures.</td></tr>
+<tr><td>Staff manual updated</td><td>Directors</td><td>When a new <i>What's new</i> note is published; one message a day at most.</td></tr>
 </table></div>
 <p><b>Quiet hours</b> (e.g. 22:00–07:00) delay messages until the morning; nothing is dropped.</p>
 
@@ -609,12 +610,13 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><td>Overview</td><td>Telegram status, how many staff linked, the HR director, directors, quiet hours, and a table of every message and bot screen with On/Off.</td></tr>
 <tr><td>Attendance alerts</td><td>Late (grace minutes), Absent (minutes), terminal not responding (minutes).</td></tr>
 <tr><td>Room blocks</td><td>Messages on creation, on the last day, after the end while the task is open; morning reminder time.</td></tr>
-<tr><td>Recipients &amp; delivery</td><td>Directors, "also tell" for late, quiet hours, default language.</td></tr>
+<tr><td>Recipients &amp; delivery</td><td>Directors and their <i>Staff manual updates</i> switch, "also tell" for late, quiet hours, default language.</td></tr>
 <tr><td>Staff bot</td><td>Personal screens, evening reminder, schedule-change messages and their delay.</td></tr>
 <tr><td>Shift requests &amp; HR</td><td>Move and day-off requests, notice hours, move window, how far ahead, reason required, administrators as fallback, HR director's leave.</td></tr>
 <tr><td>Role screens</td><td>Engineer, Housekeeping, Spa, Managers screens of the bot.</td></tr>
 <tr><td>Morning summary</td><td>What the directors' 08:00 summary contains.</td></tr>
 </table></div>
+<p><b>Staff manual updates</b> is a switch in the <i>Directors</i> card on <i>Recipients &amp; delivery</i>, on by default. When a new <i>What's new</i> note is published, each director gets a Telegram message with its title, summary and link, in their own language (a Russian reader gets the English page). There is never more than one such message a day: a second note waits for the next day. The server looks for new notes every 10 minutes, and quiet hours hold the message until they end. Correcting a note that was already announced sends nothing, and notes published while the switch is off are not sent later. The line <i>The server does not read the manual's update list yet</i> means the server has not been connected to the manual.</p>
 <div class="grid2">
 <figure><img src="../img/a-notif-settings.jpg" width="1280" height="1260" alt="Notification settings overview" loading="lazy"><figcaption>Overview tab.</figcaption></figure>
 <figure><img src="../img/a-notif-settings-requests.jpg" width="1280" height="1150" alt="Shift requests and HR tab" loading="lazy"><figcaption>Shift requests &amp; HR tab.</figcaption></figure>

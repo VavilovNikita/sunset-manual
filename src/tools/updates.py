@@ -1,18 +1,20 @@
-import re, sys, os, html, glob, datetime
+import re, sys, os, html, glob, datetime, json
 # usage: updates.py <site dir>
-# Builds the "What's new" pages from src/updates/<monday>-week.<lang>.html - ONE file per hotel week (Monday-Sunday,
-# Asia/Bangkok), named by that week's Monday:
-#   <site>/<lang>/updates/index.html          the list, grouped by month, newest first
-#   <site>/<lang>/updates/<monday>-week.html  one page per week
+# Builds the "What's new" pages and the feed from src/updates/<YYYY-MM-DD>.<lang>.html - at most ONE note per hotel day
+# (Asia/Bangkok), named by the day the changes went out:
+#   <site>/<lang>/updates/index.html     the list, grouped by month, newest first
+#   <site>/<lang>/updates/<day>.html     one page per note
+#   <site>/updates.json                  the same notes as data, both languages - the backend reads it (README, "The feed")
+# Notes written before the daily rule cover a hotel week and keep their name, <monday>-week.<lang>.html; no new ones.
 # The body is made of <section data-area="..."> blocks in the order of the admin menu (front-desk, rooms, restaurant,
 # spa, gym-lighting, staff, reports, then pos and guest-site); an empty area is simply left out. Each section has
 # <h4>New</h4> (what staff do differently: role + {manual} link) and <h4>Fixed</h4> (one line per fix), New first. The
 # area heading is added here, from the data-area. Anything after the sections (a note box) is kept as is.
-# src/updates/redirects.txt ("old-slug -> <monday>-week" per line) keeps the addresses of earlier release pages alive.
+# src/updates/redirects.txt ("old-slug -> <slug of a note>" per line) keeps the addresses of earlier release pages alive.
 # A release file starts with a comment block:
 #   <!--
-#   title: Week of 16 November 2026
-#   summary: One line for the list.
+#   title: A day that was one notable release (leave the line out and the title is the date, "28 November 2026")
+#   summary: One line for the list and for the directors' message.
 #   -->
 # and then the body. In the body, {manual} stands for the manual page of the same language
 # (write {manual}#booking-tracker) and {img} for the screenshots folder (write {img}a-foo.jpg).
@@ -20,9 +22,9 @@ site = sys.argv[1]
 d = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 LANGS = ("en", "th")
 T = {
-    "en": {"title": "Sunset Staff Manual", "new": "What's new", "back": "Back to the manual", "intro": "What changed in the system, one note per week, newest first. Inside a week the changes are grouped by area of the system, as New (what staff do differently, with who it is for and a link to the manual) and Fixed.",
+    "en": {"title": "Sunset Staff Manual", "new": "What's new", "back": "Back to the manual", "intro": "What changed in the system, newest first: at most one note a day (older notes cover a week). Inside a note the changes are grouped by area of the system, as New (what staff do differently, with who it is for and a link to the manual) and Fixed.",
            "only": {"en": "English only", "th": "Thai only"}, "prev": "Older", "next": "Newer", "other": "ภาษาไทย", "own": "English", "none": "No release notes yet.", "contents": "Releases", "weekof": "Week of", "moved": "This note moved to"},
-    "th": {"title": "คู่มือระบบ Sunset", "new": "มีอะไรใหม่", "back": "กลับไปที่คู่มือ", "intro": "สิ่งที่เปลี่ยนในระบบ หนึ่งบันทึกต่อสัปดาห์ เรียงจากใหม่ไปเก่า ภายในสัปดาห์จัดกลุ่มตามส่วนของระบบ เป็น ใหม่ (สิ่งที่พนักงานทำต่างไป พร้อมบอกว่าเหมาะกับใครและลิงก์ไปยังคู่มือ) และ แก้ไขแล้ว",
+    "th": {"title": "คู่มือระบบ Sunset", "new": "มีอะไรใหม่", "back": "กลับไปที่คู่มือ", "intro": "สิ่งที่เปลี่ยนในระบบ เรียงจากใหม่ไปเก่า ไม่เกินวันละหนึ่งบันทึก (บันทึกเก่าครอบคลุมหนึ่งสัปดาห์) ภายในบันทึกจัดกลุ่มตามส่วนของระบบ เป็น ใหม่ (สิ่งที่พนักงานทำต่างไป พร้อมบอกว่าเหมาะกับใครและลิงก์ไปยังคู่มือ) และ แก้ไขแล้ว",
            "only": {"en": "ภาษาอังกฤษเท่านั้น", "th": "ภาษาไทยเท่านั้น"}, "prev": "รุ่นก่อนหน้า", "next": "รุ่นถัดไป", "other": "ภาษาไทย", "own": "English", "none": "ยังไม่มีบันทึกรุ่น", "contents": "รุ่น", "weekof": "สัปดาห์ที่", "moved": "บันทึกนี้ย้ายไปที่"},
 }
 # data-area -> label per language, in the order they must appear (the admin menu, then the phone and the guest site).
@@ -78,24 +80,55 @@ def structure(path, lang, body):
         sys.exit(f"{path}: no <section data-area=...> block")
     return out
 
-# release -> {lang: {title, summary, body}}
+# The first day of the daily notes. A weekly note exists only for a week that started before it.
+DAILY_FROM = datetime.date(2026, 11, 28)
+
+files = sorted(glob.glob(d + "updates/*.html"))
+by_day = {}
+for path in files:
+    started = re.match(r"\d{4}-\d{2}-\d{2}", os.path.basename(path))
+    if started:
+        by_day.setdefault(started.group(0), set()).add(re.sub(r"(\.[a-z]{2})?\.html$", "", os.path.basename(path)))
+for day, names in sorted(by_day.items()):
+    if len(names) > 1:
+        sys.exit(f"two release files for {day}: {', '.join(sorted(names))} - one note per day: put the change into {day}.<lang>.html")
+
+# release -> {lang: {title, summary, custom, body}}
 releases = {}
-for path in sorted(glob.glob(d + "updates/*.html")):
-    m = re.match(r"(\d{4}-\d{2}-\d{2})-week\.(en|th)\.html$", os.path.basename(path))
+dates = {}  # release -> "YYYY-MM-DD" (a weekly note: its Monday)
+for path in files:
+    m = re.match(r"(\d{4}-\d{2}-\d{2})(-week)?\.(en|th)\.html$", os.path.basename(path))
     if not m:
-        sys.exit(f"bad release file name: {path} (want <monday>-week.en.html / .th.html, one file per hotel week)")
-    day = datetime.date.fromisoformat(m.group(1))
-    if day.weekday() != 0:
-        monday = day - datetime.timedelta(days=day.weekday())
-        sys.exit(f"{path}: {day} is not a Monday - the file of that week is named {monday}-week.{m.group(2)}.html")
-    slug, lang = m.group(1) + "-week", m.group(2)
+        sys.exit(f"bad release file name: {path} - the name is the hotel day (Asia/Bangkok) the changes went out: <YYYY-MM-DD>.en.html / .th.html")
+    iso, weekly, lang = m.group(1), bool(m.group(2)), m.group(3)
+    try:
+        day = datetime.date.fromisoformat(iso)
+    except ValueError:
+        sys.exit(f"bad release file name: {path} - {iso} is not a date")
+    if weekly and (day.weekday() != 0 or day >= DAILY_FROM):
+        sys.exit(f"{path}: weekly notes ended on {DAILY_FROM} (only a Monday before that day names one) - name the file after the day: <YYYY-MM-DD>.{lang}.html")
+    slug = iso + ("-week" if weekly else "")
     text = open(path, encoding="utf-8").read()
     head = re.match(r"\s*<!--(.*?)-->", text, re.S)
-    meta = dict(re.findall(r"^\s*(title|summary):\s*(.+?)\s*$", head.group(1), re.M)) if head else {}
-    if "title" not in meta or "summary" not in meta:
-        sys.exit(f"{path}: the comment block at the top needs title: and summary:")
-    releases.setdefault(slug, {})[lang] = {"title": meta["title"], "summary": meta["summary"], "body": structure(path, lang, text[head.end():].strip())}
-order = sorted(releases, reverse=True)  # newest first; the date is the start of the slug
+    meta = dict(re.findall(r"^[ \t]*(title|summary):[ \t]*(.*?)[ \t]*$", head.group(1), re.M)) if head else {}
+    if not meta.get("summary"):
+        sys.exit(f"{path}: the comment block at the top needs summary:")
+    if weekly and not meta.get("title"):
+        sys.exit(f"{path}: the comment block at the top needs title:")
+    title = meta.get("title") or fmt_date(iso, lang)
+    for value in (title, meta["summary"]):
+        if re.search(r"<[A-Za-z/!]", value):
+            sys.exit(f"{path}: title and summary are plain text (they go into the feed) - no HTML")
+    dates[slug] = iso
+    releases.setdefault(slug, {})[lang] = {"title": title, "summary": meta["summary"], "custom": title != fmt_date(iso, lang),
+                                           "body": structure(path, lang, text[head.end():].strip())}
+order = sorted(releases, key=dates.get, reverse=True)  # newest first
+
+def date_line(slug, lang, e):
+    """The small line above a title: the week of a weekly note, the date of a day that has a title of its own, else none."""
+    if slug.endswith("-week"):
+        return f'{T[lang]["weekof"]} {fmt_date(dates[slug], lang)}'
+    return fmt_date(dates[slug], lang) if e["custom"] else ""
 
 def link_to(slug, lang, from_lang):
     """href from a page under <from_lang>/updates/ to the release as shown in lang (falls back to the other language)."""
@@ -169,7 +202,9 @@ for lang in LANGS:
     months = []  # [(YYYY-MM, [li, ...])], newest first (order is already newest first)
     for slug in order:
         e, have = entry(slug, lang)
-        li = f'<li><a class="rel" href="{link_to(slug, lang, lang)}"><span class="date">{t["weekof"]} {fmt_date(slug[:10], lang)}</span><span class="rt">{html.escape(e["title"])}{badge(slug, lang)}</span><span class="rs">{html.escape(e["summary"])}</span></a></li>'
+        line = date_line(slug, lang, e)
+        li = (f'<li><a class="rel" href="{link_to(slug, lang, lang)}">' + (f'<span class="date">{line}</span>' if line else "")
+              + f'<span class="rt">{html.escape(e["title"])}{badge(slug, lang)}</span><span class="rs">{html.escape(e["summary"])}</span></a></li>')
         if not months or months[-1][0] != slug[:7]:
             months.append((slug[:7], []))
         months[-1][1].append(li)
@@ -189,7 +224,8 @@ for lang in LANGS:
         pn = ""
         if older: pn += f'<a class="prev" href="{link_to(older, lang, lang)}">&larr; {t["prev"]}: {html.escape(entry(older, lang)[0]["title"])}</a>'
         if newer: pn += f'<a class="next" href="{link_to(newer, lang, lang)}">{t["next"]}: {html.escape(entry(newer, lang)[0]["title"])} &rarr;</a>'
-        main = (f'<article class="update"><p class="eyebrow">{t["weekof"]} {fmt_date(slug[:10], lang)}</p><h1>{html.escape(e["title"])}</h1>\n{sized(e["body"])}\n</article>'
+        line = date_line(slug, lang, e)
+        main = (f'<article class="update">' + (f'<p class="eyebrow">{line}</p>' if line else "") + f'<h1>{html.escape(e["title"])}</h1>\n{sized(e["body"])}\n</article>'
                 f'<div class="pn">{pn}</div><p class="top"><a href="../index.html">&larr; {t["back"]}</a> &middot; <a href="index.html">{t["new"]}</a></p>')
         other = "th" if lang == "en" else "en"
         def sw(code, slug=slug, lang=lang):
@@ -197,7 +233,7 @@ for lang in LANGS:
             return f"../../{code}/updates/" + (slug + ".html" if code in releases[slug] else "index.html")
         open(os.path.join(outdir, slug + ".html"), "w", encoding="utf-8").write(page(lang, main, sw, lang, current=slug))
         count += 1
-# Earlier release pages (one per release, before the weekly notes) keep their address: a stub that sends on to the week.
+# Earlier release pages (one per release, before the weekly notes) keep their address: a stub that sends on to the note.
 redirects = os.path.join(d, "updates", "redirects.txt")
 stubs = 0
 if os.path.exists(redirects):
@@ -206,7 +242,7 @@ if os.path.exists(redirects):
             continue
         old, _, new = (x.strip() for x in line.partition("->"))
         if new not in releases:
-            sys.exit(f"redirects.txt: {old} -> {new}: there is no such week")
+            sys.exit(f"redirects.txt: {old} -> {new}: there is no such note")
         for lang in LANGS:
             target, have = entry(new, lang)
             href = link_to(new, lang, lang)
@@ -215,4 +251,14 @@ if os.path.exists(redirects):
                 f'<meta http-equiv="refresh" content="0; url={href}"><link rel="canonical" href="{href}"><title>{html.escape(target["title"])}</title></head>'
                 f'<body><p>{T[lang]["moved"]} <a href="{href}">{html.escape(target["title"])}</a>.</p></body></html>\n')
             stubs += 1
-print(f"{len(order)} releases, {count} pages, {stubs} redirect stubs")
+# The feed the backend reads (README, "The feed"): data only, no HTML, newest first, paths relative to the manual's root.
+feed = {"version": 1, "entries": [
+    {"id": slug, "date": dates[slug],
+     "title": {l: releases[slug][l]["title"] for l in LANGS if l in releases[slug]},
+     "summary": {l: releases[slug][l]["summary"] for l in LANGS if l in releases[slug]},
+     "page": {l: f"{l}/updates/{slug}.html" for l in LANGS if l in releases[slug]}}
+    for slug in order]}
+with open(os.path.join(site, "updates.json"), "w", encoding="utf-8", newline="\n") as out:
+    json.dump(feed, out, ensure_ascii=False, indent=1)
+    out.write("\n")
+print(f"{len(order)} releases, {count} pages, {stubs} redirect stubs, updates.json")
