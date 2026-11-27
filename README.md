@@ -32,7 +32,7 @@ There is **at most one note per hotel day** (Asia/Bangkok), `src/updates/<YYYY-M
 
 Notes written before this rule cover a hotel week (`<monday>-week.<lang>.html`, up to the week of 23 November 2026). They stay as they are, with their addresses; no new weekly file is accepted.
 
-1. The file starts with a comment block, then the body. Without a `title:` line the title is the date ("28 November 2026", "28 พฤศจิกายน 2026"); give one only when the day was one notable release. `summary:` is required: it is the line in the list and the text of the message the directors get. Both are plain text, no HTML.
+1. The file starts with a comment block, then the body. Without a `title:` line the title is the date ("28 November 2026", "28 พฤศจิกายน 2026"); give one only when the day was one notable release. `summary:` is required: it is the line in the list and the text of the message the directors get, so it carries no review marks or other notes for editors (a Thai note's "awaiting a native review" line goes at the end of its body). Both are plain text, no HTML.
 
    Example, `src/updates/2026-12-03.en.html`:
 
