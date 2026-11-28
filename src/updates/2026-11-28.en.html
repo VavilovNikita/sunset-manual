@@ -1,5 +1,5 @@
 <!--
-summary: Housekeepers get their own page, no check-in after the departure date, check-out shows both amounts for an overstaying guest, no moves into an occupied room, a manager can close another's cash shift, fixes to dragging, moved guests' rooms, the booking form and charge to room. Directors now get What's new in Telegram.
+summary: Housekeepers get their own page, no check-in after the departure date, check-out shows both amounts for an overstaying guest, no moves into an occupied room, a manager can close another's cash shift, fixes to dragging, moved guests' rooms and their check-in, the booking form and charge to room. Directors now get What's new in Telegram.
 -->
 <section data-area="front-desk">
 <h4>New</h4>
@@ -16,7 +16,8 @@ summary: Housekeepers get their own page, no check-in after the departure date, 
   <li>The property map shows a guest in the room they are in today, not in the room of a planned later move.</li>
   <li>While the calendar showed the line about the last drag, pressing a booking made the line disappear and the rooms jump up, so the next drag could land one room lower. The line now stays until the drag ends.</li>
   <li>The night audit shows a guest who moved in the room of the date you are reviewing, not in the last room of the stay.</li>
-  <li>The price column called <i>Total</i> is now <i>Stay total</i> (Bookings, the booking page, Future bookings): it is the agreed price of the stay; overstay nights and POS charges are in the folio.</li>
+  <li>The price column called <i>Total</i> is now <i>Stay total</i> (Bookings, the booking page, Future bookings and their CSV exports): it is the agreed price of the stay; overstay nights and POS charges are in the folio.</li>
+  <li>Check-in of a stay with a planned move asks for tonight's room only: it used to ask for the later room, or to check a guest with no room tonight into the later one. Today, the booking page and the property map now offer the room list for the part that needs it.</li>
 </ul>
 </section>
 <section data-area="rooms">
@@ -46,6 +47,7 @@ summary: Housekeepers get their own page, no check-in after the departure date, 
   <li>Dragging an appointment no longer ends in silence: released outside the schedule, on a past or taken slot, or refused by the server, it goes back and a line says why. One that cannot move (completed, cancelled, no-show, or on a day with no time left) is not picked up and says why.</li>
   <li>Dragging an appointment across another one and releasing it on a free slot now moves it there instead of being cancelled. Only the place of release counts: a free slot is a move, another table's booked appointment is a table swap.</li>
   <li>The line about the last drag no longer disappears as you press the next appointment, which made the tables jump up under the pointer.</li>
+  <li>Swapping the tables of two appointments that are already on one table is refused and no longer written to the history.</li>
 </ul>
 </section>
 <section data-area="gym-lighting">
