@@ -152,6 +152,7 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <h4>New</h4>
 <ul>
   <li><b>No move into an occupied room.</b> A guest in the house cannot be relocated, re-roomed, swapped or dragged into a room another guest is still checked into: check that guest out first, or choose another room. The booking page and the property map now warn that an arrival's room is occupied before you press Check in. Front desk (CASHIER and above). <a href="../index.html#booking-page">Booking page</a>, <a href="../index.html#property-map">Property map</a>.</li>
+  <li><b>No check-in after the departure date.</b> A stay that has ended offers no Check in: change the dates first, then check in. On the departure date itself check-in still works. Front desk (CASHIER and above). <a href="../index.html#today">Today board</a>, <a href="../index.html#night-audit">Night audit</a>.</li>
   <li><b>Check-out of an overstaying guest shows two amounts:</b> what is owed now, tonight included, and what will be owed after leaving today, when tonight is not charged. Front desk (CASHIER and above). <a href="../index.html#today">Today board</a>.</li>
 </ul>
 <h4>Fixed</h4>
@@ -160,6 +161,19 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
   <li>A refused save of a booking (a payment note that looks like a card number, for example) no longer clears breakfast and the other fields; the error is shown under the field.</li>
   <li>Today shows <i>To pay at check-in</i>, not a red "owed", for a guest whose payment has not fallen due.</li>
   <li>The property map shows a guest in the room they are in today, not in the room of a planned later move.</li>
+  <li>While the calendar showed the line about the last drag, pressing a booking made the line disappear and the rooms jump up, so the next drag could land one room lower. The line now stays until the drag ends.</li>
+  <li>The night audit shows a guest who moved in the room of the date you are reviewing, not in the last room of the stay.</li>
+  <li>The price column called <i>Total</i> is now <i>Stay total</i> (Bookings, the booking page, Future bookings): it is the agreed price of the stay; overstay nights and POS charges are in the folio.</li>
+</ul>
+</section>
+<section data-area="rooms"><h3 class="area">Rooms</h3>
+<h4>New</h4>
+<ul>
+  <li><b>A Housekeeping page for housekeepers.</b> Anyone with the HOUSEKEEPER function, a waiter too, signs in to room status and marks rooms clean or dirty. No guest names or money are shown. HOUSEKEEPER function, and CASHIER and above as before. <a href="../index.html#housekeeping">Housekeeping</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>A room with a guest leaving today and another arriving is listed under <i>Arriving today</i> on Housekeeping.</li>
 </ul>
 </section>
 <section data-area="restaurant"><h3 class="area">Restaurant</h3>
@@ -177,6 +191,14 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <h4>Fixed</h4>
 <ul>
   <li>Dragging an appointment no longer ends in silence: released outside the schedule, on a past or taken slot, or refused by the server, it goes back and a line says why. One that cannot move (completed, cancelled, no-show, or on a day with no time left) is not picked up and says why.</li>
+  <li>Dragging an appointment across another one and releasing it on a free slot now moves it there instead of being cancelled. Only the place of release counts: a free slot is a move, another table's booked appointment is a table swap.</li>
+  <li>The line about the last drag no longer disappears as you press the next appointment, which made the tables jump up under the pointer.</li>
+</ul>
+</section>
+<section data-area="gym-lighting"><h3 class="area">Gym &amp; lighting</h3>
+<h4>Fixed</h4>
+<ul>
+  <li>The gym schedule shows a guest who moves during the stay in the room of the session's date.</li>
 </ul>
 </section>
 <section data-area="staff"><h3 class="area">Staff</h3>

@@ -174,14 +174,14 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p>A <b>job function</b> is a second, separate label. A person can hold none, one or several, whatever their role. A function never moves someone up the role ladder.</p>
 <ul>
   <li><b>ENGINEER</b> starts and closes maintenance tasks (a manager can too).</li>
-  <li><b>HOUSEKEEPER</b> can be named as responsible for a room block.</li>
+  <li><b>HOUSEKEEPER</b> opens <a href="#housekeeping">Housekeeping</a> and marks rooms clean or dirty, even as a WAITER, and can be named as responsible for a room block.</li>
   <li><b>THERAPIST</b> can be booked for spa treatments and reads the spa schedule, even as a WAITER.</li>
   <li><b>HR</b> (one active person at most) is the HR director: decides shift requests and reads the roster and attendance.</li>
 </ul>
 <div class="box rule"><span class="tag">Rule</span><p>The system hides what a role cannot do, and the server refuses it as well. A link that is not in your menu is not a missing feature. Opening such a page directly shows <span class="ui">Not available for your role</span>.</p></div>
 
 <h3 id="signin">Signing in and the menu</h3>
-<p>Staff sign in at <code>/admin/login</code> with email and password. After sign-in each person lands on their own starting page: waiters on the POS table board, cashiers on <b>Today</b>, engineers on <b>Maintenance</b>, therapists on the <b>Spa</b> schedule, managers and administrators on the <b>Dashboard</b>.</p>
+<p>Staff sign in at <code>/admin/login</code> with email and password. After sign-in each person lands on their own starting page: waiters on the POS table board, cashiers on <b>Today</b>, engineers on <b>Maintenance</b>, therapists on the <b>Spa</b> schedule, housekeepers on <b>Housekeeping</b>, managers and administrators on the <b>Dashboard</b>. For a waiter or a cashier a job function decides the page; with several, Maintenance comes first, then Spa, then Housekeeping.</p>
 <p>The left menu has seven groups: <b>Front desk, Rooms, Restaurant, Spa, Gym &amp; lighting, Staff, Reports</b>. On a desktop, hover a group to open it; under a thin divider each group lists its own <b>Settings</b> links. On a tablet or phone the groups open with a tap. Under the hotel's name the menu shows your role: <i>Waiter</i>, <i>Cashier</i>, <i>Manager</i> or <i>Admin</i>.</p>
 <figure><img src="../img/i-nav-flyout.jpg" width="1280" height="800" alt="Admin menu with the Front desk group open" loading="lazy"><figcaption><b>Menu.</b> Hovering <span class="ui">Front desk</span> opens its links; <span class="ui">Guest emails</span> sits under the group's Settings divider.</figcaption></figure>
 <div class="grid2">
@@ -216,7 +216,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 </ol>
 <p><b>The room is still occupied.</b> If another guest is still checked into the arrival's room (overdue, or due out today and not checked out yet), the card says so before you press anything: <i>Room T-202 is occupied: ... is still checked in, past check-out</i>, with a link to that guest's booking. This is not a warning you can override: check that guest out, or move the arrival to another room, and then check in. The dialog repeats the sentence and, if you press <span class="ui">Check in</span> anyway, shows why it was refused.</p>
 <figure class="half"><img src="../img/i-checkin-dialog.jpg" width="1280" height="800" alt="Check-in dialog warning that the room is not clean" loading="lazy"><figcaption>A warning, not a block: the person at the desk decides.</figcaption></figure>
-<p>Check-in is refused for a cancelled booking, before the arrival date, when the guest is already checked in, and while another guest is still checked into the room. A booking with no room assigned cannot be checked in until a room is chosen. A prepaid (PAID) booking checks in like any other.</p>
+<p><b>The stay has ended.</b> Check-in is possible from the arrival date through the departure date (a guest who arrives after midnight for last night is checked in on the departure date). After that day the booking offers no <span class="ui">Check in</span>: the booking page and the night audit say <i>This stay ended on 3 Dec 2026. Change the dates first, then check in.</i> with a link to the dates. Extend the stay, then check in; or mark a no-show, or cancel.</p>
+<p>Check-in is refused for a cancelled booking, before the arrival date, after the departure date, when the guest is already checked in, and while another guest is still checked into the room. A booking with no room assigned cannot be checked in until a room is chosen. A prepaid (PAID) booking checks in like any other.</p>
 <h4>Check out</h4>
 <ol class="steps">
   <li>Press <span class="ui">Check out</span> on the guest's card.</li>
@@ -256,6 +257,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 
 <h3 id="bookings">Bookings list</h3>
 <p><b>Front desk → Bookings</b> searches all bookings by guest name, email, phone or reference, with date and status filters. Click a column heading to sort. <span class="ui">Export CSV</span> (MANAGER and above) downloads the list with the room, balance due and creation time.</p>
+<p><b>Stay total</b> is the agreed price of the stay. Nights a guest stays past check-out and POS charges to the room are not part of it: they are in the <a href="#folio">folio</a>, so <i>Owes ฿…</i> can be larger than the stay total. The booking page and Future bookings use the same name.</p>
 <figure><img src="../img/a-bookings.jpg" width="1280" height="1293" alt="Bookings list" loading="lazy"><figcaption>Statuses are badges (Tentative, Confirmed, Room paid, Cancelled); a small note icon beside the status means the booking has notes: hold the pointer over it to read them. <span class="ui">Owes ฿…</span> appears only when a debt has fallen due. The first row came from SiteMinder: it carries its reference <i>SiteMinder SM-77812</i>.</figcaption></figure>
 <h4>Booking status</h4>
 <div class="tbl"><table>
@@ -272,7 +274,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p>Open a booking from the list, the calendar or Today. The page holds everything about the stay.</p>
 <figure><img src="../img/a-booking-anna.jpg" width="1280" height="2090" alt="Booking page with folio and history" loading="lazy"><figcaption><b>Booking page.</b> Left: guest and stay details, linked guest card. Right: stay actions, dates and room, rooms and relocation, status. Below: folio, room charges from the POS, and the history of everything done to this booking.</figcaption></figure>
 <ul>
-  <li><b>Dates &amp; room → Change:</b> new dates or another room. <span class="ui">Preview price</span> shows the server's new total before you confirm.</li>
+  <li><b>Dates &amp; room → Change:</b> new dates or another room. <span class="ui">Preview price</span> shows the server's new total before you confirm. A guest who never arrived and whose departure date has passed can be checked in only after the dates are changed (see <a href="#today">Check in</a>).</li>
   <li><b>Prices are frozen per night.</b> The price agreed for a night stays. Extending a stay prices only the new nights at today's rates; earlier nights keep their price. <span class="ui">Reprice to current rates</span> is a separate, explicit action, and only for nights from today on.</li>
   <li><b>Relocate to another room:</b> move the guest from a chosen date, to the same or another room type. The date can be today, and for a guest arriving today it can be the first night: then the whole stay moves to the new room. A later date splits the stay in two room segments (nights before it stay in the old room; <span class="ui">Undo this relocation</span> restores the original room and prices). A CASHIER can start a move from today at the earliest; a manager can also pick an earlier night. Everyone who can move a guest chooses the physical room too, and a guest who is in the house must be given one (<i>A checked-in guest needs a room</i>). A guest already in the house leaves the old room marked dirty at once. A move to another room of the <b>same type</b> only needs that room to be free: it works even when the type as a whole is overbooked (for example by overdue guests). A guest who is in the house cannot be moved into a room another guest is still checked into (by relocation, a room change, a swap or a drag on the calendar): check that guest out first, or choose another room. The booking page says so beside <span class="ui">Check in</span> when an arrival's room is still occupied.
     <ul>
@@ -326,11 +328,12 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h3 id="night-audit">Night audit</h3>
 <p><b>Front desk → Night audit</b> reviews a day before closing it. The cards show room-nights sold, occupancy and the agreed room revenue for that night. Below are the lists of unresolved items, including ones left over from earlier days:</p>
 <ul>
-  <li><b>Missed arrivals</b>: still expected on or before this date. Check them in or mark no-show.</li>
-  <li><b>Not arrived — mark no-show or cancel</b>: dates are over and the guest never came.</li>
+  <li><b>Missed arrivals</b>: still expected on or before this date. Check them in or mark no-show. When you review an earlier date, a stay that has ended since shows why it can no longer be checked in, with a link to its dates.</li>
+  <li><b>Not arrived — mark no-show or cancel</b>: dates are over and the guest never came. They cannot be checked in as they are: mark no-show or cancel, or, if the guest is still coming, change the dates first.</li>
   <li><b>Missed departures</b>: still checked in on or after their departure date. <i>Overstaying · N nights (incl. tonight) charged</i> counts the nights past check-out; each is charged to the booking at the room type's price for that date and is in its balance. Check out, or extend the stay: the nights it covers become ordinary nights of the booking, priced by the extension.</li>
   <li><b>Unpaid balances</b>: finished stays that still owe money.</li>
 </ul>
+<p>The room on each row is the one of the date you are reviewing: for a guest who moved, the room they were in that night.</p>
 <figure><img src="../img/a-night-audit.jpg" width="1280" height="1368" alt="Night audit" loading="lazy"><figcaption><span class="ui">Close day</span> records that the day was reviewed, with optional notes. It locks nothing: items can still be fixed afterwards.</figcaption></figure>
 
 <h3 id="guest-emails">Guest emails (ADMIN)</h3>
@@ -350,7 +353,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h2 id="rooms"><span class="num">3</span>Rooms</h2>
 
 <h3 id="housekeeping">Housekeeping</h3>
-<p><b>Rooms → Housekeeping</b> lists every room with its status code: <b>VC</b> vacant clean, <b>VD</b> vacant dirty, <b>OC</b> occupied clean, <b>OD</b> occupied dirty, plus <i>Due out today</i>, <i>Arriving today</i>, <i>Overdue</i> or <i>Out of order</i>. Press <span class="ui">Mark clean</span> or <span class="ui">Mark dirty</span>.</p>
+<p><b>Rooms → Housekeeping</b> (CASHIER and above, and anyone with the HOUSEKEEPER function) lists every room with its status code: <b>VC</b> vacant clean, <b>VD</b> vacant dirty, <b>OC</b> occupied clean, <b>OD</b> occupied dirty, plus <i>Due out today</i>, <i>Arriving today</i>, <i>Overdue</i> or <i>Out of order</i>. <i>Arriving today</i> is shown also while the departing guest is still in the room. Press <span class="ui">Mark clean</span> or <span class="ui">Mark dirty</span>; tick several rooms to change them at once.</p>
+<p>A housekeeper signs in straight to this page. It shows no guest names and no money, and the function opens nothing else: for a waiter who is a housekeeper the bookings, the calendar and the property map stay closed.</p>
 <figure><img src="../img/a-housekeeping.jpg" width="1280" height="1272" alt="Housekeeping room status" loading="lazy"><figcaption>Check-out marks the room dirty automatically. When a guest is moved to another room, the room they left is marked dirty on the day the move takes effect.</figcaption></figure>
 
 <h3 id="maintenance">Maintenance</h3>
@@ -473,7 +477,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h2 id="spa"><span class="num">5</span>Spa</h2>
 
 <h3 id="spa-schedule">Appointments</h3>
-<p><b>Spa → Appointments</b>: rows are spa tables, columns are 30-minute slots from 09:00 to 20:00. Click a free slot to book; drag an appointment to another table or time; double-click it to open its panel. Only a booked appointment can be dragged, and only while that day still has a time ahead; dragging any other says why. A drop outside the schedule, on a past or taken slot, or one the server refuses, changes nothing: the appointment goes back and a line above the schedule says why.</p>
+<p><b>Spa → Appointments</b>: rows are spa tables, columns are 30-minute slots from 09:00 to 20:00. Click a free slot to book; drag an appointment to another table or time; double-click it to open its panel. Only a booked appointment can be dragged, and only while that day still has a time ahead; dragging any other says why. Only the place where you release it counts, not what you dragged it across: a free slot moves the appointment there; another appointment that is still booked, on another table, offers to <b>swap the two tables</b> (each keeps its own time). Every drag asks for confirmation. A drop outside the schedule, on a past slot, on a slot taken by an appointment it cannot swap with, or one the server refuses, changes nothing: the appointment goes back and a line above the schedule says why.</p>
 <figure><img src="../img/i-spa-tomorrow.jpg" width="1280" height="800" alt="Spa schedule" loading="lazy"><figcaption>The badge on each appointment is the guest's room.</figcaption></figure>
 <figure><img src="../img/i-spa-panel.jpg" width="1280" height="800" alt="Spa appointment panel" loading="lazy"><figcaption><b>Appointment panel:</b> room, table, time, therapist, treatments with the current menu price, <span class="ui">Bill treatment</span>, <span class="ui">Complete</span>, <span class="ui">No-show</span>, <span class="ui">Cancel</span>.</figcaption></figure>
 <div class="box rule"><span class="tag">Rules the server checks</span>
@@ -502,7 +506,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h2 id="gym"><span class="num">6</span>Gym and lighting</h2>
 
 <h3 id="gym-schedule">Gym schedule</h3>
-<p>The gym takes one guest at a time. <b>Gym &amp; lighting → Gym schedule</b> shows days as rows and half-hour slots as columns (Day or Week view). Click a free slot to reserve it for a hotel booking; open a reservation to move, shorten or cancel it.</p>
+<p>The gym takes one guest at a time. <b>Gym &amp; lighting → Gym schedule</b> shows days as rows and half-hour slots as columns (Day or Week view). Click a free slot to reserve it for a hotel booking; open a reservation to move, shorten or cancel it. The room shown is the guest's room on the date of the session, also when the guest moves during the stay.</p>
 <figure><img src="../img/a-gym-schedule.jpg" width="1280" height="800" alt="Gym schedule" loading="lazy"><figcaption>The banner shows that this demo server has no Tuya keys, so equipment cannot be switched. On the hotel server the marks on each reservation show the automation's result: ⚡ on, ⚠ partly, ✕ error.</figcaption></figure>
 <ul>
   <li>Sessions are 30 to 120 minutes in 30-minute steps, within the opening hours; at most 120 minutes a day per booking.</li>
@@ -698,7 +702,7 @@ Reason: Family visiting from Bangkok
 <ul>
   <li><b>Arriving from / To:</b> the arrival (check-in) dates, both included. It opens on today and the next 90 days; the range can be up to 366 days.</li>
   <li><b>Status:</b> three switches, Tentative, Confirmed and Room paid. All are on by default and at least one always stays on. Cancelled bookings and no-shows never appear.</li>
-  <li>The totals at the top give, for each status, the number of bookings, the nights and the room price. The table lists each booking with its room, guests, channel, total, balance due and notes; the guest's name opens the booking.</li>
+  <li>The totals at the top give, for each status, the number of bookings, the nights and the room price. The table lists each booking with its room, guests, channel, stay total, balance due and notes; the guest's name opens the booking.</li>
   <li><span class="ui">Export CSV</span> downloads the same list, with the notes in their own column.</li>
 </ul>
 
@@ -777,7 +781,7 @@ Reason: Family visiting from Bangkok
 <tr><td>Lighting control</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Users, settings pages (including Tax rates), schedule import, device setup</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 </table></div>
-<p>Job functions add to this: ENGINEER closes tasks, THERAPIST reads the spa schedule, HR reads the roster and decides shift requests.</p>
+<p>Job functions add to this: ENGINEER closes tasks, HOUSEKEEPER opens Housekeeping and marks rooms clean or dirty, THERAPIST reads the spa schedule, HR reads the roster and decides shift requests.</p>
 
 <h2 id="limits"><span class="num">12</span>What the system deliberately does not do</h2>
 <ul>
