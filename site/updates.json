@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-11-29",
+   "date": "2026-11-29",
+   "title": {
+    "en": "29 November 2026",
+    "th": "29 พฤศจิกายน 2026"
+   },
+   "summary": {
+    "en": "Extending a stay into a taken room now says who has it and to move the guest first; changing the room of a guest in the house marks the old room dirty.",
+    "th": "ขยายการเข้าพักไปยังห้องที่ถูกจองแล้ว ระบบบอกว่าใครถือห้องและให้ย้ายแขกก่อน, เปลี่ยนห้องของแขกที่เข้าพักอยู่จะทำเครื่องหมายห้องเดิมว่าสกปรก"
+   },
+   "page": {
+    "en": "en/updates/2026-11-29.html",
+    "th": "th/updates/2026-11-29.html"
+   }
+  },
+  {
    "id": "2026-11-28",
    "date": "2026-11-28",
    "title": {
