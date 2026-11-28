@@ -35,8 +35,19 @@ Check it works:
 
 ## Every update
 
+Nothing to do on the server: a push to `main` publishes by itself (`.github/workflows/deploy.yml`, also startable by hand from the Actions tab, *Run workflow*).
+
+1. `check` builds `site/` from `src/` and fails with *site/ is not rebuilt from src/, run the build and commit* if the committed `site/` differs. Nothing is deployed then.
+2. `deploy` signs in to the server, runs `git pull --ff-only` and `./deploy/publish.sh` in `~/sunset-manual`, then expects `https://sunsetsamui.com/manual/` to answer `302` (if Cloudflare challenges the server's own request, it compares the published `updates.json` with the clone's instead).
+
+It publishes nothing if the clone on the server has any change, untracked file or commit of its own, or if `main` has moved past the checked commit (the run for the newer commit publishes it). Never edit files in that clone.
+
+The repository needs three Actions secrets (Settings → Secrets and variables → Actions), with the same values as in sunset-beach: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`. `VPS_USER` is root, or a user who can `sudo` without a password.
+
+By hand, if Actions is not available:
+
 ```
-cd ~/sunset-manual && git pull && ./deploy/publish.sh
+cd ~/sunset-manual && git pull --ff-only && ./deploy/publish.sh
 ```
 
 ## From the shared password (October 2026) to the staff login

@@ -56,7 +56,7 @@ Notes written before this rule cover a hotel week (`<monday>-week.<lang>.html`, 
 3. Every New item names the roles it is for and links the manual section with `{manual}#section-id` (the same-language manual); `{img}name.jpg` is a screenshot from `site/img/`. Only the English file is needed to publish; a note without the other language is listed marked "Thai only" / "English only" (the Thai is awaiting a native review in any case).
 4. Rebuild (the three commands above). This writes `site/<lang>/updates/index.html` (the list, grouped by month, newest first, one row per note), one page per note, and `site/updates.json`. `updates.py` stops with a clear message if a file name is not a date, if a day has two files, if an area is unknown or out of menu order, or if New/Fixed are missing or in the wrong order.
 5. `src/updates/redirects.txt` keeps the addresses of earlier release pages alive (a stub page sends on to the note that holds them); add a line there only if you ever rename or merge a note file.
-6. Commit `src/` and `site/`, push, then on the VPS `git pull && ./deploy/publish.sh`. Publishing is what makes the directors' message go out: the backend reads the published `updates.json`.
+6. Commit `src/` and `site/` and push to `main`: the deploy and the message to the directors follow by themselves (publishing is what sends it: the backend reads the published `updates.json`). A `site/` that is not rebuilt from `src/` stops the deploy, see `deploy/DEPLOY.md`, "Every update".
 
 The pages sit under `/manual/` like the rest, so the staff-session check in nginx covers them; no nginx change is needed (links are relative).
 

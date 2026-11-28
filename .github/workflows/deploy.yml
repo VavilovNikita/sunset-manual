@@ -1,0 +1,84 @@
+name: Deploy the manual
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      # The three commands from the README.
+      - name: Build site/ from src/
+        working-directory: src
+        run: |
+          python3 tools/assemble.py en ../th/ site ../site
+          python3 tools/assemble.py th ../en/ site ../site
+          python3 tools/updates.py ../site
+
+      # Everything in site/, pictures included: the build only reads their size, so it never rewrites them.
+      - name: The committed site/ is that build
+        run: |
+          if ! git diff --exit-code --quiet site/ || [ -n "$(git ls-files --others --exclude-standard site/)" ]; then
+            echo "::error::site/ is not rebuilt from src/, run the build and commit"
+            exit 1
+          fi
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-manual
+      cancel-in-progress: false
+    steps:
+      - name: Publish over SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/sunset-manual
+            # The clone on the server only reads GitHub: with anything of its own in it, nothing is published.
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "the clone on the server has local changes, nothing published: see git status there"
+              exit 1
+            fi
+            git pull --ff-only
+            # Only the commit that passed the check goes out.
+            if [ "$(git rev-parse HEAD)" != "${{ github.sha }}" ]; then
+              echo "the clone is not at the checked commit (main has moved on, or the clone has its own commits), nothing published"
+              exit 1
+            fi
+            ./deploy/publish.sh
+
+            # The manual is behind the staff sign-in, so anybody else is redirected.
+            headers=$(mktemp)
+            code=$(curl -s -D "$headers" -o /dev/null -w '%{http_code}' --max-time 30 https://sunsetsamui.com/manual/ || true)
+            challenged=$(grep -ci '^cf-mitigated:' "$headers" || true)
+            rm -f "$headers"
+            if [ "$code" = "302" ]; then
+              echo "https://sunsetsamui.com/manual/ answers 302"
+            elif [ "$challenged" != "0" ]; then
+              # Cloudflare challenged the server's own request: check what was published instead.
+              cmp /var/www/sunset-manual/updates.json site/updates.json
+              echo "Cloudflare challenged the request from the server (${code}); the published updates.json matches the clone"
+            else
+              echo "https://sunsetsamui.com/manual/ answered ${code}, expected 302"
+              exit 1
+            fi
