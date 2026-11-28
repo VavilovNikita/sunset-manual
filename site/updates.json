@@ -9,8 +9,8 @@
     "th": "29 พฤศจิกายน 2026"
    },
    "summary": {
-    "en": "Extending a stay into a taken room now says who has it and to move the guest first; changing the room of a guest in the house marks the old room dirty.",
-    "th": "ขยายการเข้าพักไปยังห้องที่ถูกจองแล้ว ระบบบอกว่าใครถือห้องและให้ย้ายแขกก่อน, เปลี่ยนห้องของแขกที่เข้าพักอยู่จะทำเครื่องหมายห้องเดิมว่าสกปรก"
+    "en": "Extending a stay into a taken room now says who has it and what to do first, a cashier can change a guest's room on the booking page, and changing the room of a guest in the house marks the old room dirty.",
+    "th": "ขยายการเข้าพักไปยังห้องที่ถูกจองแล้ว ระบบบอกว่าใครถือห้องและต้องทำอะไรก่อน, แคชเชียร์เปลี่ยนห้องของแขกได้ที่หน้าการจอง, เปลี่ยนห้องของแขกที่เข้าพักอยู่จะทำเครื่องหมายห้องเดิมว่าสกปรก"
    },
    "page": {
     "en": "en/updates/2026-11-29.html",

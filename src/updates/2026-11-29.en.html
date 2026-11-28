@@ -1,10 +1,11 @@
 <!--
-summary: Extending a stay into a taken room now says who has it and to move the guest first; changing the room of a guest in the house marks the old room dirty.
+summary: Extending a stay into a taken room now says who has it and what to do first, a cashier can change a guest's room on the booking page, and changing the room of a guest in the house marks the old room dirty.
 -->
 <section data-area="front-desk">
 <h4>Fixed</h4>
 <ul>
   <li>Extending a stay into nights another booking holds in that room no longer answers only that the room is booked: the preview says <i>Room … is taken from … by …. Move this guest to another room first (Relocate), then extend.</i>, with a <i>Relocate this guest</i> link.</li>
   <li>Changing the room of a guest who is in the house (<i>Room unit</i>, a drag or swap on the calendar, undoing a relocation) now marks the room they left dirty, as Relocate does, and the history says so. A room somebody else has not left yet is not marked.</li>
+  <li>A cashier can change the room of a guest in the house in the <i>Room unit</i> field of the booking page. When an extension runs into a taken room and every night of the stay is already past (a guest due out today or past check-out), a cashier is sent to that field with a <i>Change the room unit</i> link, or, with no other room of the type free, told to ask a manager.</li>
 </ul>
 </section>
