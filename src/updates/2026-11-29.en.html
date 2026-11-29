@@ -1,5 +1,5 @@
 <!--
-summary: Extending a stay can now move guests not yet arrived out of the way, Today lists the day's room conflicts, nights already slept stay in their room however the room is changed, and SiteMinder changes work again after an upgrade.
+summary: Sick leave can be marked MC with its medical certificate kept in the system. Also: extending a stay can now move guests not yet arrived out of the way, Today lists the day's room conflicts, nights already slept stay in their room however the room is changed, and SiteMinder changes work again after an upgrade.
 -->
 <section data-area="front-desk">
 <h4>New</h4>
@@ -20,5 +20,15 @@ summary: Extending a stay can now move guests not yet arrived out of the way, To
   <li>After a room is chosen for a guest who was waiting for one, the nights since the move are recorded in the room they actually slept in, so the night audit shows it.</li>
   <li>A guest past check-out can no longer be relocated into a room type that has no free room for tonight.</li>
   <li>After a guest was upgraded to another room type, changes from SiteMinder are accepted again. After a free upgrade (original rate kept) SiteMinder's new total applies as before; after a paid one the price is left as it is and the import says so. <a href="{manual}#siteminder">SiteMinder import</a>.</li>
+</ul>
+</section>
+<section data-area="staff">
+<h4>New</h4>
+<ul>
+  <li><b>Sick leave: mark MC and keep the medical certificate in the system.</b> The HR director, and MANAGER and above, mark a period <i>MC</i> from the roster grid; the certificate (PDF, JPG or PNG) is added and opened by the HR director and administrators only. A <i>Medical certificates</i> tab lists them and the MC days still without one. <a href="{manual}#sick-leave">Sick leave</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>The Telegram message about an expired shift request now ends <i>The request was not applied.</i> instead of <i>Nothing was changed.</i></li>
 </ul>
 </section>
