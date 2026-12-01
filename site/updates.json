@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-01",
+   "date": "2026-12-01",
+   "title": {
+    "en": "1 December 2026",
+    "th": "1 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "The Attendance tab of the roster groups employees by department, opens on the month chosen with Prev / Next and has the Export actuals (Excel) button.",
+    "th": "แท็บ Attendance ของตารางงานแสดงพนักงานแยกตามแผนก เปิดที่เดือนที่เลือกด้วย Prev / Next และมีปุ่ม Export actuals (Excel)"
+   },
+   "page": {
+    "en": "en/updates/2026-12-01.html",
+    "th": "th/updates/2026-12-01.html"
+   }
+  },
+  {
    "id": "2026-11-29",
    "date": "2026-11-29",
    "title": {
