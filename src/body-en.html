@@ -460,6 +460,25 @@
 </ul>
 <figure><img src="img/r-hr-roster.jpg" alt="HR director read-only roster" loading="lazy"><figcaption>The HR director's roster, read only apart from sick leave. Besides Grid and Attendance it now has the Medical certificates tab (not in this picture).</figcaption></figure>
 
+<h3 id="payslips">Payslips</h3>
+<p><b>Staff → Payslips</b> is where a month's pay is entered, issued and printed. Pay itself is worked out outside the system (a monthly salary kept by the accountant), so every amount is typed by hand; the system adds the lines up, keeps the record and prints the slip in the hotel's own layout.</p>
+<p><b>Who can use it:</b> administrators and the HR director (the HR function), whatever their role. <b>A manager without HR does not see Payslips</b> and gets "no access" if they open the address: salaries are not shown to managers. The template (below) is for administrators only.</p>
+<ol>
+  <li><b>Choose the month</b> with the arrows (the current month and one month ahead; any past month).</li>
+  <li><b>Start the slips.</b> <span class="ui">New payslip</span> starts one for the employee you pick; <span class="ui">Prepare month</span> starts a draft for everyone who had a payslip last month and has none yet. Both copy the employee's latest payslip (department, position, join date, code name and the amounts), so only what changed needs typing. Prepare month never overwrites and can be pressed again safely. A deactivated employee gets no new payslip.</li>
+  <li><b>Edit the draft.</b> Fill in the employee details and the amount of each line (Income on the left, Deduction on the right; an empty line prints "-"). <i>Other</i> lines take a short note that prints after the name ("Other (uniform)"). Press <span class="ui">Save</span>. The totals - Total Income, Total Deduction and Net Income - are worked out by the server after each save; while there are unsaved changes the screen says <i>Save to update the totals</i> instead of showing them. A slip whose net income would be below zero is refused.</li>
+  <li><b>Issue.</b> <span class="ui">Issue</span> freezes the slip: from then on it cannot be edited or deleted. A draft can be deleted instead.</li>
+  <li><b>Print or save as PDF.</b> <span class="ui">Print / Save as PDF</span> opens the print view of the slip; <span class="ui">Print all</span> on the month's list opens one page per slip (issued slips and drafts; drafts carry a DRAFT mark). In the print window press <span class="ui">Print / Save as PDF</span> and choose your printer, or <i>Save as PDF</i> as the destination. The slip is the top half of an A4 page. An issued slip prints again exactly as it was, at any time.</li>
+</ol>
+<div class="box rule"><span class="tag">A mistake on an issued payslip</span>
+<ul>
+  <li>An issued payslip is never edited or deleted. Open it and choose <span class="ui">Correct</span>: it is voided (a reason is required), stays on record marked VOID, and a new draft for the same month opens with the same details and amounts, ready to edit. <span class="ui">Void</span> alone withdraws it without a replacement; a new draft can be started afterwards.</li>
+  <li>There is one live payslip per employee and month. Trying to start a second one says which exists.</li>
+  <li>The employee's earlier payslips are listed at the bottom of the slip (<i>Earlier payslips</i>).</li>
+</ul></div>
+<p><b>The template (ADMIN):</b> <b>Staff → Payslip template</b> holds the title, the company name and the two addresses printed at the top, and the two lists of lines (add, rename, reorder, remove; tick <i>note</i> for a line that may carry a note). A new payslip copies the template. A slip already made keeps its own lines; a draft takes the company texts again when it is issued. HR edits amounts only - a line's name is changed in the template.</p>
+<p>Not in this version: sending payslips to employees, a bank file, tax or social-security calculation, payroll reports.</p>
+
 <h3 id="users">Users</h3>
 <p><b>Staff → Settings → Users</b> (ADMIN) lists staff by department. Each row has the role, functions (Engineer, Housekeeper, Therapist, HR), fingerprint number, password reset and disable. A person can exist without a login (only on the roster); tick <i>Can sign in</i> to give them email and password.</p>
 <div class="grid2">

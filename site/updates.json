@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-03",
+   "date": "2026-12-03",
+   "title": {
+    "en": "3 December 2026",
+    "th": "3 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Payslips: enter a month's pay, issue it and print it or save it as a PDF (Staff, administrators and the HR director).",
+    "th": "สลิปเงินเดือน (Payslips): บันทึกเงินเดือนของแต่ละเดือน ออกสลิป และพิมพ์หรือบันทึกเป็น PDF (Staff สำหรับผู้ดูแลระบบและผู้อำนวยการฝ่ายบุคคล)"
+   },
+   "page": {
+    "en": "en/updates/2026-12-03.html",
+    "th": "th/updates/2026-12-03.html"
+   }
+  },
+  {
    "id": "2026-12-01",
    "date": "2026-12-01",
    "title": {
