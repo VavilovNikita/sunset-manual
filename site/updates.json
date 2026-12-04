@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-04",
+   "date": "2026-12-04",
+   "title": {
+    "en": "4 December 2026",
+    "th": "4 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Payslips: employee defaults - details and fixed amounts are filled in automatically (Staff, administrators and the HR director).",
+    "th": "สลิปเงินเดือน (Payslips): ค่าเริ่มต้นของพนักงาน - ข้อมูลและจำนวนเงินคงที่ถูกกรอกให้อัตโนมัติ (Staff สำหรับผู้ดูแลระบบและผู้อำนวยการฝ่ายบุคคล)"
+   },
+   "page": {
+    "en": "en/updates/2026-12-04.html",
+    "th": "th/updates/2026-12-04.html"
+   }
+  },
+  {
    "id": "2026-12-03",
    "date": "2026-12-03",
    "title": {
