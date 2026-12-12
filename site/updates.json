@@ -2,6 +2,19 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-12",
+   "date": "2026-12-12",
+   "title": {
+    "en": "12 December 2026"
+   },
+   "summary": {
+    "en": "Amounts with a thousands separator are read correctly; the folio payment box no longer repeats a payment; calendar drag fixed; smaller fixes."
+   },
+   "page": {
+    "en": "en/updates/2026-12-12.html"
+   }
+  },
+  {
    "id": "2026-12-04",
    "date": "2026-12-04",
    "title": {

@@ -54,6 +54,7 @@
 <h3 id="conventions">Conventions used everywhere</h3>
 <ul>
   <li><b>The server calculates every amount.</b> Prices, totals, balances and report figures come from the server. The only figure a screen works out for itself is the change to give a guest paying cash.</li>
+  <li><b>Typing an amount.</b> Type it as you like: <b>12,345.50</b>, <b>12345.5</b> or <b>7000,50</b>. A comma followed by exactly three digits is a thousands separator (<b>12,345</b> = 12345); with a point in the amount every comma is one; a single comma followed by one or two digits is a decimal point (<b>7000,5</b> = 7000.50). Under the field you read how it was understood (<i>= ฿12,345.50</i>). More than two decimals is refused with a message at the field, never cut.</li>
   <li><b>Hotel time.</b> "Today" is the hotel's day in Bangkok time, whatever the clock of the computer says. Dates read like <b>24 Oct 2026</b>, times like <b>24 Oct 2026, 14:05</b>.</li>
   <li><b>Colours.</b> Sea green means free or available. Coral means something needs action (blocked, oversold, overdue). Amber means attention but not urgent (money owed, no room assigned). Green means paid.</li>
   <li><b>Errors appear next to the button that caused them.</b> If a list fails to reload, the last data stays on screen with a message.</li>
@@ -163,7 +164,7 @@
 <ol class="steps">
   <li>Under <b>Balance due</b>, the amount field is filled with the full balance. Change it for a part payment.</li>
   <li>Choose the method: Cash, Card or Other.</li>
-  <li>Press <span class="ui">Record payment</span>. Cash goes into your open cash shift. When the room is fully covered, the booking becomes PAID by itself.</li>
+  <li>Press <span class="ui">Record payment</span>. Cash goes into your open cash shift. When the room is fully covered, the booking becomes PAID by itself. The amount field then shows the new balance (or goes away when nothing is owed), so the same payment cannot be recorded twice.</li>
 </ol>
 <p>Payments are applied to POS charges first, then to the room. A future unpaid booking does not "owe" yet; the <b>Owes</b> badge appears only once the guest is in the house, has left, the dates are over, or the booking was cancelled with charges left.</p>
 <div class="box rule"><span class="tag">Accounting</span><p>Every folio payment, closed POS order and PAID settlement is posted to the hotel's double-entry ledger in the same moment. A mistake is corrected by a reversing entry, never by editing.</p></div>
