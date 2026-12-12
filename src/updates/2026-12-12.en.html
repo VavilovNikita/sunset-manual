@@ -12,6 +12,9 @@ summary: Amounts with a thousands separator are read correctly; the folio paymen
 <ul>
   <li>Calendar: dragging a booking that starts before the visible days no longer lands it a day early.</li>
   <li>Calendar: a cashier can no longer pick a check-in in the past on the new-booking form (the server refuses it). A past date typed by hand now says that only a manager can do it, instead of a message about busy dates.</li>
+  <li>Closing a cash shift: an amount with an error in <i>Counted cash</i> no longer shows a counted figure or a discrepancy, and pressing close without the required note puts the reason at the <i>Notes</i> field.</li>
+  <li>New booking in the calendar: with a past check-in the price block says so instead of asking for a check-out.</li>
+  <li>A price re-rated with <i>Reprice</i> is no longer treated as a hand-typed price: shifting the dates afterwards re-prices like any booking.</li>
   <li>Users: resetting a password, creating a user and changing your own password no longer fill in the signed-in administrator's saved password.</li>
   <li>Booking page: the "only a manager can move the arrival" message goes away when the date is changed back.</li>
   <li>Check in on Today: when the server refuses for the reason the warning already gives, the sentence is shown once.</li>
@@ -27,6 +30,7 @@ summary: Amounts with a thousands separator are read correctly; the folio paymen
 <h4>Fixed</h4>
 <ul>
   <li>Payslips: a fixed 0 saved in an employee's defaults is shown as 0.00 on the new slip.</li>
+  <li>Record sick leave: the <i>To</i> date no longer relies on the browser's range check while it is typed, and says in words when it is before the first day.</li>
   <li>Roster: the hint now says a shift opens on a double click (a tap on a touch screen). <i>Copy previous month</i> says <i>Nothing to copy: …</i> when nothing was copied.</li>
   <li>Roster and Attendance: employees are sorted by name regardless of capital letters.</li>
 </ul>
