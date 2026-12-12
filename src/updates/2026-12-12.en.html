@@ -4,13 +4,15 @@ summary: Amounts with a thousands separator are read correctly; the folio paymen
 <section data-area="front-desk">
 <h4>New</h4>
 <ul>
-  <li><b>Amounts can be typed with a thousands separator.</b> All roles, every money field (<b>12,345.50</b> is 12345.50; <b>7000,50</b> is still 7000.50). The field is no longer rewritten while you type, it says under itself how the amount was understood, and an amount with more than two decimals is refused at the field. <a href="{manual}#conventions">Conventions</a>.</li>
+  <li><b>Amounts can be typed with a thousands separator.</b> All roles, every money field (<b>12,345.50</b> is 12345.50; <b>7000,50</b> is still 7000.50). The field is no longer rewritten while you type, it says under itself how the amount was understood, and an amount with more than two decimals (<b>12.345</b>) is refused at the field with a message. While any money field has an error, the form's button is inactive and a line beside it says what to fix. <a href="{manual}#conventions">Conventions</a>.</li>
+  <li><b>A price typed by hand stays with the nights when the stay is shifted.</b> A manager sets such a price when creating the booking. Shifting both dates (a calendar drag, the dates form) carries each night's agreed price with the night, so the total stays; added nights are priced at the rate plan, removed last nights leave with their prices. The preview shows the new total before you apply. A booking without a typed price behaves as before.</li>
   <li><b>Folio payment: the amount box shows the new balance after a payment.</b> CASHIER and above. A double click records the payment once. <a href="{manual}#folio">Folio and payments</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
   <li>Calendar: dragging a booking that starts before the visible days no longer lands it a day early.</li>
-  <li>Calendar: a cashier can no longer pick a check-in in the past on the new-booking form (the server refuses it).</li>
+  <li>Calendar: a cashier can no longer pick a check-in in the past on the new-booking form (the server refuses it). A past date typed by hand now says that only a manager can do it, instead of a message about busy dates.</li>
+  <li>Users: resetting a password, creating a user and changing your own password no longer fill in the signed-in administrator's saved password.</li>
   <li>Booking page: the "only a manager can move the arrival" message goes away when the date is changed back.</li>
   <li>Check in on Today: when the server refuses for the reason the warning already gives, the sentence is shown once.</li>
 </ul>
@@ -25,6 +27,7 @@ summary: Amounts with a thousands separator are read correctly; the folio paymen
 <h4>Fixed</h4>
 <ul>
   <li>Payslips: a fixed 0 saved in an employee's defaults is shown as 0.00 on the new slip.</li>
+  <li>Roster: the hint now says a shift opens on a double click (a tap on a touch screen). <i>Copy previous month</i> says <i>Nothing to copy: …</i> when nothing was copied.</li>
   <li>Roster and Attendance: employees are sorted by name regardless of capital letters.</li>
 </ul>
 </section>
