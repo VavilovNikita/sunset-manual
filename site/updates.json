@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-20",
+   "date": "2026-12-20",
+   "title": {
+    "en": "20 December 2026",
+    "th": "20 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Front desk: a warning when a booking's party grows above the room's capacity, and error messages about dates and amounts in plain words. Staff: a locked shift says why it can't be moved.",
+    "th": "Front desk: มีคำเตือนเมื่อจำนวนผู้เข้าพักของการจองเกินความจุของห้อง และข้อความแจ้งข้อผิดพลาดเรื่องวันที่และจำนวนเงินเป็นภาษาที่เข้าใจง่าย Staff: กะที่ล็อกอยู่จะบอกเหตุผลที่ย้ายไม่ได้"
+   },
+   "page": {
+    "en": "en/updates/2026-12-20.html",
+    "th": "th/updates/2026-12-20.html"
+   }
+  },
+  {
    "id": "2026-12-19",
    "date": "2026-12-19",
    "title": {
