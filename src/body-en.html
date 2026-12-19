@@ -332,7 +332,15 @@
 
 <h3 id="menu">Menu</h3>
 <p><b>Restaurant → Menu</b>: everyone can read it, a manager edits it. Each item has a name, category (how it is grouped on screen), department (which printer gets the ticket: Kitchen or Bar), price and an <i>Available</i> switch. Spa treatments are kept separately under <a href="#spa">Spa → Treatments</a>.</p>
-<figure><img src="img/a-menu.jpg" alt="Menu" loading="lazy"><figcaption>Categories as tabs; an unavailable item disappears from ordering. Guests ordering by QR code or room service see only what the public menu lists.</figcaption></figure>
+<figure><img src="img/a-menu.jpg" alt="Menu" loading="lazy"><figcaption>Categories as tabs, with a small photo at the left of each item; an unavailable item disappears from ordering. Guests ordering by QR code or room service see only what the public menu lists.</figcaption></figure>
+<p><b>Photo</b> (MANAGER+): open an item with <span class="ui">Edit</span>; the <i>Photo</i> block is under the form. An item has one photo.</p>
+<ul>
+  <li><span class="ui">Upload photo</span> / <span class="ui">Replace photo</span> takes a JPEG, PNG or WebP file up to 8 MB. <span class="ui">Photo from link</span> takes a link to a picture on Unsplash, Pexels, Pixabay or Wikimedia: the server downloads it and keeps its own copy (it is never shown from the other site). Any other address is refused beside the field. <span class="ui">Remove photo</span> asks first.</li>
+  <li><i>Author</i>, <i>Licence</i> and <i>Source page</i> say where a found photo comes from; fill them in when you add one (for example "Unsplash License"). <b>Leave all three empty for a real photo of the hotel's own.</b> They are saved together with the photo, so a new photo without them clears the old ones.</li>
+  <li>Use only photos the hotel may show on a commercial site: Unsplash, Pexels and Pixabay, or Wikimedia with CC0, Public Domain, CC BY or CC BY-SA. Never a picture from another restaurant's site, a delivery app, a search-engine result, Instagram or a paid stock image. Where the licence needs it (CC BY, CC BY-SA) the guest page shows the credit under the photo by itself.</li>
+  <li>A photo is for illustration; the page tells guests so. Put a real photo of the dish over it whenever you have one.</li>
+</ul>
+<p><b>QR code for guests</b> (MANAGER+): the <span class="ui">QR code for guests</span> button on the Menu page shows the code for <b>sunsetsamui.com/menu</b>, the guests' menu (food first, then drinks, prices as in the system; read-only, no ordering). <span class="ui">Download PNG</span> gives a large file to print on table cards or table tents; <span class="ui">Copy link</span> copies the address. The same link goes into <b>Google Maps → your business profile → Menu</b>. Changes to prices or photos show on the page within a minute.</p>
 
 <h2 id="spa"><span class="num">5</span>Spa</h2>
 

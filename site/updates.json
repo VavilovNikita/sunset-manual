@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-19",
+   "date": "2026-12-19",
+   "title": {
+    "en": "19 December 2026",
+    "th": "19 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Restaurant, Menu: every dish can have a photo, and guests see the menu at sunsetsamui.com/menu (QR code on the Menu page).",
+    "th": "Restaurant, Menu: ทุกจานใส่รูปได้ และแขกดูเมนูได้ที่ sunsetsamui.com/menu (QR code อยู่ที่หน้า Menu)"
+   },
+   "page": {
+    "en": "en/updates/2026-12-19.html",
+    "th": "th/updates/2026-12-19.html"
+   }
+  },
+  {
    "id": "2026-12-18",
    "date": "2026-12-18",
    "title": {
