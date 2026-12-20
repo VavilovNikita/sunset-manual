@@ -268,7 +268,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><td><b>Tentative</b></td><td>A provisional booking: a request from the website, or one staff entered as tentative. Not yet confirmed. (Stored as NEW.)</td></tr>
 <tr><td><b>Confirmed</b></td><td>The hotel has accepted the booking.</td></tr>
 <tr><td><b>Room paid</b></td><td>The room is fully paid (stored as PAID). Setting it requires recording the payment of the remaining amount at the same moment (cash, card or other, e.g. bank transfer or OTA prepayment). Room paid never writes money off.</td></tr>
-<tr><td><b>Cancelled</b></td><td>Cancelled, with a reason. A guest who has already arrived cannot be cancelled: check them out or shorten the stay instead.</td></tr>
+<tr><td><b>Cancelled</b></td><td>Cancelled, with a reason. A guest who has already arrived cannot be cancelled: check them out or shorten the stay instead. Before you confirm, the dialog shows what has already been paid on the booking: it is not refunded by the system, return it to the guest yourself. Unpaid spa appointments are cancelled with the booking, and the booking history lists them; gym sessions that have not ended are cancelled too.</td></tr>
 </table></div>
 <p>Separately from status, each booking has an <b>occupancy state</b>: expected, checked in, checked out or no-show. A booking is never deleted, only cancelled.</p>
 <div class="box warn"><span class="tag">Website requests expire</span><p>A Tentative request from the website that nobody confirms within 2 business days is cancelled automatically, and managers get a reminder before that. Bookings made by staff never expire.</p></div>
@@ -493,7 +493,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <figure><img src="../img/i-spa-panel.jpg" width="1280" height="800" alt="Spa appointment panel" loading="lazy"><figcaption><b>Appointment panel:</b> room, table, time, therapist, treatments with the current menu price, <span class="ui">Bill treatment</span>, <span class="ui">Complete</span>, <span class="ui">No-show</span>, <span class="ui">Cancel</span>.</figcaption></figure>
 <div class="box rule"><span class="tag">Rules the server checks</span>
 <ul>
-  <li>The guest must have a booking that is in the house or expected, and the date must be within the stay.</li>
+  <li>The guest must have a booking that is in the house or expected, and the date must be within the stay. The form starts with no guest chosen (pick one; the list is by room number, then name). A guest whose stay does not include that day, such as one who stayed past check-out, is greyed out with the reason: extend the stay first. Checked-out, cancelled and no-show guests are not listed.</li>
   <li>The therapist must be an active employee with the THERAPIST function; the table must be in the spa zone.</li>
   <li>No two appointments may overlap on one table or for one therapist. The form greys out busy therapists, but the server has the final word.</li>
   <li>A treatment never starts in the past; today the earliest is the slot under way.</li>

@@ -151,13 +151,24 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <section data-area="front-desk"><h3 class="area">Front desk</h3>
 <h4>Fixed</h4>
 <ul>
+  <li>Cancelling a booking shows what has already been paid on it (to be returned to the guest outside the system) and says that unpaid spa appointments and gym sessions are cancelled with it. The booking history lists the spa appointments cancelled. <a href="../index.html#bookings">Bookings</a>.</li>
+  <li>The booking page explains an overpayment on a cancelled booking by the cancellation, not by a fall in price.</li>
+  <li>The history says "from order #68" instead of a long id for a room charge; checkout says "now marked dirty" only when the room was clean; the room-block warning counts bookings in plain words.</li>
+  <li>Maintenance: closing a task that has a room block says the block will be lifted.</li>
   <li>A booking whose party grows above the room's capacity now shows a warning, and the booking page shows it after you change the number of guests.</li>
   <li>Error messages about dates and amounts are in plain words ("฿17,999.50", "Check-out must be after check-in").</li>
+</ul>
+</section>
+<section data-area="spa"><h3 class="area">Spa</h3>
+<h4>New</h4>
+<ul>
+  <li><b>The spa booking form starts with no guest chosen.</b> The list is by room number, then name; a guest whose stay does not include the day (stayed past check-out, or not yet arrived) is greyed out with the reason, and checked-out, cancelled and no-show guests are not listed. For CASHIER and above. <a href="../index.html#spa-schedule">Appointments</a>.</li>
 </ul>
 </section>
 <section data-area="staff"><h3 class="area">Staff</h3>
 <h4>Fixed</h4>
 <ul>
+  <li>Payslips: net income in the list and the totals in the editor are shown as money ("฿12,695.75").</li>
   <li>Roster: a locked shift says why it can't be moved when you try to drag it; swap dialog dates are written as everywhere else.</li>
 </ul>
 </section>
