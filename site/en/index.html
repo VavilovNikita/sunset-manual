@@ -168,15 +168,15 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><th>Role</th><th>Typical person</th><th>What it adds</th></tr>
 <tr><td><b>WAITER</b></td><td>Waiter, bartender, any staff member</td><td>Take orders, send them to the kitchen, print pre-bills, report a room problem, see own schedule.</td></tr>
 <tr><td><b>CASHIER</b></td><td>Front desk, cashier</td><td>Bookings, check-in and check-out, folio payments, closing orders, cash shift, spa and gym bookings, housekeeping, night audit.</td></tr>
-<tr><td><b>MANAGER</b></td><td>Duty manager, F&amp;B manager</td><td>Menu, tables, printers, prices and room blocks, voids, roster, reports, audit history, lighting, a negotiated price on a new booking, back-dated bookings.</td></tr>
-<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
+<tr><td><b>MANAGER</b></td><td>Duty manager, F&amp;B manager</td><td>Menu, tables, printers, prices and room blocks, voids, the roster grid and shift codes, reports, audit history, lighting, a negotiated price on a new booking, back-dated bookings.</td></tr>
+<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Attendance, pay rates, sick leave and certificates, shift requests, fingerprint terminals, the notification log, users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
 </table></div>
 <p>A <b>job function</b> is a second, separate label. A person can hold none, one or several, whatever their role. A function never moves someone up the role ladder.</p>
 <ul>
   <li><b>ENGINEER</b> starts and closes maintenance tasks (a manager can too).</li>
   <li><b>HOUSEKEEPER</b> opens <a href="#housekeeping">Housekeeping</a> and marks rooms clean or dirty, even as a WAITER, and can be named as responsible for a room block.</li>
   <li><b>THERAPIST</b> can be booked for spa treatments and reads the spa schedule, even as a WAITER.</li>
-  <li><b>HR</b> (one active person at most) is the HR director: decides shift requests, reads the roster and attendance, records <a href="#sick-leave">sick leave</a> and keeps medical certificates.</li>
+  <li><b>HR</b> (one active person at most) is the HR director: decides shift requests, reads the roster, attendance, patterns, coverage and pay rates, records <a href="#sick-leave">sick leave</a> and keeps medical certificates.</li>
 </ul>
 <div class="box rule"><span class="tag">Rule</span><p>The system hides what a role cannot do, and the server refuses it as well. A link that is not in your menu is not a missing feature. Opening such a page directly shows <span class="ui">Not available for your role</span>.</p></div>
 
@@ -541,16 +541,17 @@ main mark.hit { outline: 2px solid var(--accent); }
 <figure class="half"><img src="../img/r-waiter-schedule.jpg" width="1280" height="800" alt="My schedule" loading="lazy"><figcaption>A waiter's month with code 9 (09:00–18:00) and weekly days off.</figcaption></figure>
 
 <h3 id="roster">Roster</h3>
-<p><b>Staff → Roster</b> (MANAGER+) is the monthly schedule grid. Tabs:</p>
+<p><b>Staff → Roster</b> (MANAGER+ and the HR director) is the monthly schedule grid. Tabs:</p>
+<div class="box rule"><span class="tag">Who sees what</span><p>Attendance, pay and sick leave are sensitive: only <b>administrators</b> and the <b>HR director</b> see them. A manager without the HR function works with shifts: the <b>Grid</b> and <b>Shift codes</b>. The other tabs, the actuals export and everything about sick leave are not shown to them.</p></div>
 <div class="tbl"><table>
 <tr><th>Tab</th><th>What it does</th></tr>
-<tr><td><b>Grid</b></td><td>Employees by department, days across. Click an empty day to assign a shift, drag a shift to move it or onto someone else to swap; <b>double-click</b> a shift (tap it on a touch screen) to lock, unlock or remove it. <i>Lock</i> protects a shift from changes. A coral coverage figure means the department is below its minimum that day (a warning only). <span class="ui">Copy previous month</span> (by weekday; it says <i>Nothing to copy: …</i> when there is nothing to copy), <span class="ui">Generate from patterns</span>, <span class="ui">Export actuals (Excel)</span>, <span class="ui">Export grid (Excel)</span>.</td></tr>
-<tr><td><b>Shift codes</b></td><td>Codes per department with times (one or two intervals), whether they count as worked and are paid, and a colour. Changing times creates a new version from a date, so the past keeps its old times. An absence code also has <span class="ui">Needs medical certificate</span> (on for MC).</td></tr>
-<tr><td><b>Patterns</b></td><td>Working days per week and the weekly day off, used by <i>Generate from patterns</i>.</td></tr>
-<tr><td><b>Coverage</b></td><td>Minimum number of people working per department.</td></tr>
-<tr><td><b>Today</b></td><td>Live board: on shift, late, missed, finished, from today's roster and fingerprint scans.</td></tr>
-<tr><td><b>Attendance</b></td><td>Month of hours per person from the scans, employees by department as on the Grid; the month is changed with <span class="ui">Prev</span> / <span class="ui">Next</span>. Someone who has since left stays listed, greyed out and marked <i>(deactivated)</i>, in a month where they have a shift or a scan. Click a day to correct it (MANAGER+; the HR director only reads). <span class="ui">Export actuals (Excel)</span> (MANAGER+) downloads the month: planned and actual days and hours per person, arrivals and departures, late and anomalies.</td></tr>
-<tr><td><b>Pay rates</b></td><td>Daily rate per employee, effective from a date.</td></tr>
+<tr><td><b>Grid</b></td><td>Employees by department, days across. Click an empty day to assign a shift, drag a shift to move it or onto someone else to swap; <b>double-click</b> a shift (tap it on a touch screen) to lock, unlock or remove it. <i>Lock</i> protects a shift from changes. A coral coverage figure means the department is below its minimum that day (a warning only; shown to administrators and the HR director). <span class="ui">Copy previous month</span> (by weekday; sick days are never copied; it says <i>Nothing to copy: …</i> when there is nothing to copy), <span class="ui">Generate from patterns</span>, <span class="ui">Export actuals (Excel)</span> (ADMIN, HR), <span class="ui">Export grid (Excel)</span> (ADMIN).</td></tr>
+<tr><td><b>Shift codes</b></td><td>Codes per department with times (one or two intervals), whether they count as worked and are paid, and a colour. Changing times creates a new version from a date, so the past keeps its old times. An absence code also has <span class="ui">Needs medical certificate</span> (on for MC; only ADMIN and the HR director see and change it).</td></tr>
+<tr><td><b>Patterns</b></td><td>Working days per week and the weekly day off, used by <i>Generate from patterns</i>. ADMIN changes, HR reads.</td></tr>
+<tr><td><b>Coverage</b></td><td>Minimum number of people working per department. ADMIN changes, HR reads.</td></tr>
+<tr><td><b>Today</b></td><td>Live board: on shift, late, missed, finished, from today's roster and fingerprint scans. ADMIN, HR.</td></tr>
+<tr><td><b>Attendance</b></td><td>Month of hours per person from the scans, employees by department as on the Grid; the month is changed with <span class="ui">Prev</span> / <span class="ui">Next</span>. Someone who has since left stays listed, greyed out and marked <i>(deactivated)</i>, in a month where they have a shift or a scan. ADMIN, HR. Click a day to correct it (ADMIN only; the HR director reads). <span class="ui">Export actuals (Excel)</span> (ADMIN, HR) downloads the month: planned and actual days and hours per person, arrivals and departures, late and anomalies.</td></tr>
+<tr><td><b>Pay rates</b></td><td>Daily rate per employee, effective from a date. ADMIN adds, HR reads.</td></tr>
 </table></div>
 <figure><img src="../img/a-roster.jpg" width="1280" height="1182" alt="Roster grid" loading="lazy"><figcaption>Roster grid. The hourglass on a shift marks a waiting shift request.</figcaption></figure>
 <p>The grid scrolls inside its own frame: the row of dates stays at the top, and the employee column on the left, while you scroll down or sideways. The same applies to the monthly table on the Attendance tab. Printing is unchanged.</p>
@@ -566,14 +567,14 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>A punch is never edited or deleted. A correction replaces the whole day: the old scans stay in history as voided, the new times are recorded with a required reason.</li>
   <li>If a terminal stops answering, late and absence alerts are suppressed, because without it "late" would be an accusation.</li>
 </ul></div>
-<p><b>Fingerprint terminals</b> (MANAGER+) registers terminals by address; <span class="ui">Resync</span> re-reads the full log. <b>Import schedule</b> (ADMIN) reads the hotel's hand-made Excel schedule or re-imports an edited grid export; names are mapped once by a person and existing entries are never overwritten, unless <span class="ui">Replace this month with the file</span> is ticked: then the shifts of the people in the file are made to match it for the whole month (the same code stays as it is, a different one is replaced, a day off in the file removes the shift), people not in the file are not touched (a person whose row is empty all month is in the file: their shifts are removed, and the name must be mapped first), and <b>locked days and sick leave (MC) always stay</b> and are listed as kept. Nothing is sent to staff in Telegram, and the scanner's punches do not change.</p>
+<p><b>Fingerprint terminals</b> (ADMIN) registers terminals by address; <span class="ui">Resync</span> re-reads the full log. <b>Import schedule</b> (ADMIN) reads the hotel's hand-made Excel schedule or re-imports an edited grid export; names are mapped once by a person and existing entries are never overwritten, unless <span class="ui">Replace this month with the file</span> is ticked: then the shifts of the people in the file are made to match it for the whole month (the same code stays as it is, a different one is replaced, a day off in the file removes the shift), people not in the file are not touched (a person whose row is empty all month is in the file: their shifts are removed, and the name must be mapped first), and <b>locked days and sick leave (MC) always stay</b> and are listed as kept. Nothing is sent to staff in Telegram, and the scanner's punches do not change.</p>
 <div class="grid2">
 <figure><img src="../img/a-attendance-devices.jpg" width="1280" height="800" alt="Fingerprint terminals" loading="lazy"><figcaption>"Never reached": the terminal has not answered yet.</figcaption></figure>
 <figure><img src="../img/a-roster-import.jpg" width="1280" height="800" alt="Import schedule" loading="lazy"><figcaption>Import: preview first, nothing is written until you confirm.</figcaption></figure>
 </div>
 
 <h3 id="sick-leave">Sick leave and medical certificates</h3>
-<p>When an employee could not work because of illness and has brought a medical certificate, mark the days <b>MC</b> and keep the certificate in the system. The HR director does this; MANAGER and above can mark the days too.</p>
+<p>When an employee could not work because of illness and has brought a medical certificate, mark the days <b>MC</b> and keep the certificate in the system. The HR director or an administrator does this. A manager sees the code MC in the cell and nothing else: no paperclip, and they cannot add, move or remove a sick day.</p>
 <ol>
   <li>On <b>Staff → Roster → Grid</b> click a free day, or open a day that has a shift (double-click with a mouse, tap on a touch screen), and choose <span class="ui">Mark as MC (sick leave)</span>.</li>
   <li>In <b>Record sick leave</b> check the employee and set <b>From</b> and <b>To</b> (up to 90 days). The dialog lists the days that will change: a shift on any of them is replaced, a locked one too.</li>
@@ -587,9 +588,9 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>The <b>Medical certificates</b> tab lists the certificates of a month (filter by employee) and, below, the <b>MC days without a certificate</b>. <span class="ui">Upload certificate</span> files one without changing the roster; <span class="ui">View</span> opens one, where files can be added and the dates and note edited.</li>
 </ul>
 <div class="tbl"><table>
-<tr><th>What</th><th>HR director</th><th>Administrator</th><th>Manager</th></tr>
-<tr><td>Mark days MC, remove MC</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>See that a certificate exists: its dates, who uploaded it and how many files</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>What</th><th>HR director</th><th>Administrator</th><th>Manager without HR</th></tr>
+<tr><td>Mark days MC, remove MC</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>See that a certificate exists: its dates, who uploaded it and how many files</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><td>Read the note and the file names</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><td>Upload, add files, edit, open a file</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><td>Delete a certificate or a file</td><td>No</td><td>Yes</td><td>No</td></tr>
@@ -607,10 +608,10 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>Approving changes the roster at once, with every roster check. If the shift changed since the request was filed, the request becomes <b>Expired</b> and nothing changes.</li>
   <li>Coverage below the minimum is shown as a warning; approving still works.</li>
   <li>While nobody holds HR, or the HR director is on leave, administrators decide. The HR director's own requests always go to administrators.</li>
-  <li>Managers who are not today's deciders see the list without buttons. The HR director without a manager role sees the roster read only, apart from <a href="#sick-leave">sick leave</a>.</li>
+  <li>Only administrators and the HR director see <b>Shift requests</b>; an administrator who is not one of today's deciders sees the list without buttons. The HR director without a manager role sees the roster read only, apart from <a href="#sick-leave">sick leave</a>.</li>
   <li>The HR director's leave is set here (<span class="ui">Save leave</span>) or in the bot.</li>
 </ul>
-<figure><img src="../img/r-hr-roster.jpg" width="1280" height="1117" alt="HR director read-only roster" loading="lazy"><figcaption>The HR director's roster, read only apart from sick leave. Besides Grid and Attendance it now has the Medical certificates tab (not in this picture).</figcaption></figure>
+<figure><img src="../img/r-hr-roster.jpg" width="1280" height="1117" alt="HR director read-only roster" loading="lazy"><figcaption>The HR director's roster, read only apart from sick leave. They also have the Patterns, Coverage, Today, Attendance, Medical certificates and Pay rates tabs (not all in this picture).</figcaption></figure>
 
 <h3 id="payslips">Payslips</h3>
 <p><b>Staff → Payslips</b> is where a month's pay is entered, issued and printed. Pay itself is worked out outside the system (a monthly salary kept by the accountant), so every amount is typed by hand; the system adds the lines up, keeps the record and prints the slip in the hotel's own layout.</p>
@@ -672,7 +673,7 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>The row shows <i>Linked</i>. The language can be set per person. <span class="ui">Unlink</span> removes it.</li>
 </ol>
 <figure><img src="../img/a-notif-staff.jpg" width="1280" height="1358" alt="Notification channels" loading="lazy"><figcaption>Notification channels. On this demo server Telegram is not configured, so linking is disabled.</figcaption></figure>
-<figure><img src="../img/a-notifications.jpg" width="1280" height="1543" alt="Notifications log" loading="lazy"><figcaption><b>Notifications</b> (MANAGER+): the log of every message, to whom, its text and delivery state. Here they wait because no bot is set up.</figcaption></figure>
+<figure><img src="../img/a-notifications.jpg" width="1280" height="1543" alt="Notifications log" loading="lazy"><figcaption><b>Notifications</b> (ADMIN): the log of every message, to whom, its text and delivery state. Here they wait because no bot is set up.</figcaption></figure>
 
 <h3 id="notif-settings">Notification settings (ADMIN)</h3>
 <p><b>Staff → Settings → Notification settings</b> has tabs; one <span class="ui">Save</span> / <span class="ui">Discard</span> bar covers all of them. A dot marks a tab with unsaved changes.</p>
@@ -706,8 +707,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><td>Tasks</td><td>Engineer (manager as fallback)</td><td>Open maintenance tasks with Start and Done.</td></tr>
 <tr><td>Room blocks</td><td>Housekeeper</td><td>Blocks the housekeepers are responsible for, now and next 7 days.</td></tr>
 <tr><td>My procedures</td><td>Therapist</td><td>Own procedures today and tomorrow with room numbers, no guest names.</td></tr>
-<tr><td>Who is on shift</td><td>Managers, HR director</td><td>Late, absent, on shift, still to come, finished, by department.</td></tr>
-<tr><td>Summary</td><td>Managers</td><td>Arrivals, departures, overdue, in house, occupancy, free rooms tonight, blocked and dirty rooms, staff, waiting requests.</td></tr>
+<tr><td>Who is on shift</td><td>Administrators, HR director</td><td>Late, absent, on shift, still to come, finished, by department.</td></tr>
+<tr><td>Summary</td><td>Managers</td><td>Arrivals, departures, overdue, in house, occupancy, free rooms tonight, blocked and dirty rooms; staff and waiting requests only for administrators and the HR director.</td></tr>
 </table></div>
 <p>The examples below use the bot's real texts.</p>
 <div class="chat-wrap">
@@ -737,7 +738,7 @@ Reason: Family visiting from Bangkok
 <h2 id="reports"><span class="num">9</span>Reports</h2>
 
 <h3 id="dashboard">Dashboard</h3>
-<figure><img src="../img/a-dashboard.jpg" width="1280" height="800" alt="Dashboard" loading="lazy"><figcaption><b>Dashboard</b> (CASHIER+): bookings today and this week, occupancy for the next 30 days, room payments collected this month, POS revenue collected (cash, card, other), charges to rooms not yet collected, staff on shift, staffing gaps, terminal status and maintenance.</figcaption></figure>
+<figure><img src="../img/a-dashboard.jpg" width="1280" height="800" alt="Dashboard" loading="lazy"><figcaption><b>Dashboard</b> (CASHIER+): bookings today and this week, occupancy for the next 30 days, room payments collected this month, POS revenue collected (cash, card, other), charges to rooms not yet collected, staff on shift and staffing gaps (ADMIN and the HR director), terminal status (ADMIN) and maintenance.</figcaption></figure>
 <p>Room money on the dashboard is <b>money actually recorded</b> at the desk (folio payments), never a sum of booking prices. Room charges are shown separately because they are not money in hand until the guest pays at check-out.</p>
 
 <h3 id="reports-tabs">Reports</h3>
@@ -840,13 +841,15 @@ Reason: Family visiting from Bangkok
 <tr><td>Void a sent line, cancel a sent order</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Manual price on a new booking, back-dated booking</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Prices, room blocks, room types, menu, tables, printers</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-<tr><td>Roster, attendance, notifications log, linking Telegram</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+<tr><td>Roster grid and shift codes, linking Telegram</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+<tr><td>Attendance, Today board, patterns, coverage, sick leave and certificates, shift requests, pay rates (also the HR director)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+<tr><td>Fingerprint terminals, notification log, correcting a day's attendance</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 <tr><td>Booking tracker: view, targets and baseline, weekly review notes, Excel export</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Reports, History, shift history, order history, CSV exports</td><td class="c no">—</td><td class="c part">own shift</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Lighting control</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Users, settings pages (including Tax rates), schedule import, device setup</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 </table></div>
-<p>Job functions add to this: ENGINEER closes tasks, HOUSEKEEPER opens Housekeeping and marks rooms clean or dirty, THERAPIST reads the spa schedule, HR reads the roster and decides shift requests.</p>
+<p>Job functions add to this: ENGINEER closes tasks, HOUSEKEEPER opens Housekeeping and marks rooms clean or dirty, THERAPIST reads the spa schedule, HR reads the roster, attendance and pay rates, handles sick leave and decides shift requests.</p>
 
 <h2 id="limits"><span class="num">12</span>What the system deliberately does not do</h2>
 <ul>
