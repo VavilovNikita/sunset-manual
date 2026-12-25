@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-25",
+   "date": "2026-12-25",
+   "title": {
+    "en": "25 December 2026",
+    "th": "25 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Staff: a finger scanned twice in a row is now counted once, and the hours and late marks of earlier days have been corrected.",
+    "th": "พนักงาน: การสแกนนิ้วซ้ำสองครั้งติดกันนับเป็นครั้งเดียวแล้ว และแก้ไขชั่วโมงทำงานกับรายการมาสายของวันก่อนหน้าแล้ว"
+   },
+   "page": {
+    "en": "en/updates/2026-12-25.html",
+    "th": "th/updates/2026-12-25.html"
+   }
+  },
+  {
    "id": "2026-12-21",
    "date": "2026-12-21",
    "title": {
