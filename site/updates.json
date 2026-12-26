@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2026-12-27",
+   "date": "2026-12-27",
+   "title": {
+    "en": "27 December 2026",
+    "th": "27 ธันวาคม 2026"
+   },
+   "summary": {
+    "en": "Front desk: a restaurant or spa bill charged to a room that is already paid now shows as owed and can be collected.",
+    "th": "แผนกต้อนรับ: บิลร้านอาหารหรือสปาที่ลงบัญชีห้องซึ่งชำระค่าห้องแล้ว ตอนนี้แสดงเป็นยอดค้างชำระและเก็บเงินได้"
+   },
+   "page": {
+    "en": "en/updates/2026-12-27.html",
+    "th": "th/updates/2026-12-27.html"
+   }
+  },
+  {
    "id": "2026-12-25",
    "date": "2026-12-25",
    "title": {
