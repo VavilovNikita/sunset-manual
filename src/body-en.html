@@ -26,7 +26,7 @@
 <tr><td><b>WAITER</b></td><td>Waiter, bartender, any staff member</td><td>Take orders, send them to the kitchen, print pre-bills, report a room problem, see own schedule.</td></tr>
 <tr><td><b>CASHIER</b></td><td>Front desk, cashier</td><td>Bookings, check-in and check-out, folio payments, closing orders, cash shift, spa and gym bookings, housekeeping, night audit.</td></tr>
 <tr><td><b>MANAGER</b></td><td>Duty manager, F&amp;B manager</td><td>Menu, tables, printers, prices and room blocks, voids, the roster grid and shift codes, reports, audit history, lighting, a negotiated price on a new booking, back-dated bookings.</td></tr>
-<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Attendance, pay rates, sick leave and certificates, shift requests, fingerprint terminals, the notification log, users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
+<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Cancelling a folio payment and refunds, attendance, pay rates, sick leave and certificates, shift requests, fingerprint terminals, the notification log, users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
 </table></div>
 <p>A <b>job function</b> is a second, separate label. A person can hold none, one or several, whatever their role. A function never moves someone up the role ladder.</p>
 <ul>
@@ -127,7 +127,7 @@
 <tr><td><b>Tentative</b></td><td>A provisional booking: a request from the website, or one staff entered as tentative. Not yet confirmed. (Stored as NEW.)</td></tr>
 <tr><td><b>Confirmed</b></td><td>The hotel has accepted the booking.</td></tr>
 <tr><td><b>Room paid</b></td><td>The room is fully paid (stored as PAID). Setting it requires recording the payment of the remaining amount at the same moment (cash, card or other, e.g. bank transfer or OTA prepayment). Room paid never writes money off.</td></tr>
-<tr><td><b>Cancelled</b></td><td>Cancelled, with a reason. A guest who has already arrived cannot be cancelled: check them out or shorten the stay instead. Before you confirm, the dialog shows what has already been paid on the booking: it is not refunded by the system, return it to the guest yourself. Unpaid spa appointments are cancelled with the booking, and the booking history lists them; gym sessions that have not ended are cancelled too.</td></tr>
+<tr><td><b>Cancelled</b></td><td>Cancelled, with a reason. A guest who has already arrived cannot be cancelled: check them out or shorten the stay instead. Before you confirm, the dialog shows what has already been paid on the booking: cancelling does not refund it. An administrator records the refund on the <a href="#folio">folio</a> afterwards. Unpaid spa appointments are cancelled with the booking, and the booking history lists them; gym sessions that have not ended are cancelled too.</td></tr>
 </table></div>
 <p>Separately from status, each booking has an <b>occupancy state</b>: expected, checked in, checked out or no-show. A booking is never deleted, only cancelled.</p>
 <div class="box warn"><span class="tag">Website requests expire</span><p>A Tentative request from the website that nobody confirms within 2 business days is cancelled automatically, and managers get a reminder before that. Bookings made by staff never expire.</p></div>
@@ -166,9 +166,14 @@
 <ol class="steps">
   <li>Under <b>Balance due</b>, the amount field is filled with the full balance. Change it for a part payment.</li>
   <li>Choose the method: Cash, Card or Other.</li>
-  <li>Press <span class="ui">Record payment</span>. Cash goes into your open cash shift. When the room is fully covered, the booking becomes PAID by itself. The amount field then shows the new balance (or goes away when nothing is owed), so the same payment cannot be recorded twice.</li>
+  <li>Press <span class="ui">Record payment</span>. Cash goes into your open cash shift; without an open shift cash is not accepted (card and other methods are). When the room is fully covered, the booking becomes PAID by itself. The amount field then shows the new balance (or goes away when nothing is owed), so the same payment cannot be recorded twice.</li>
 </ol>
 <p>A payment is applied to the POS charges that are already on the folio, then to the room. A charge made after the room was paid (dinner put on the room of a <i>Room paid</i> guest, for example) is owed and is collected here like any other. A future unpaid booking does not "owe" yet; the <b>Owes</b> badge appears only once the guest is in the house, has left, the dates are over, or the booking was cancelled with charges left.</p>
+<p><b>Correcting a payment</b> (ADMIN only). In the list of payments on the booking page:</p>
+<ul>
+  <li><span class="ui">Cancel payment</span> is for an entry made by mistake: a wrong amount, a wrong booking. Write a reason, then record the right payment. The wrong line stays in the list, crossed out. The balance, the ledger and the cashier's shift follow by themselves. If that shift is already closed, its figures do not change. A <i>Room paid</i> booking whose room is no longer covered goes back to <i>Confirmed</i>.</li>
+  <li><span class="ui">Refund</span> records money given back to the guest. It appears when more was collected than is charged: the deposit of a cancelled booking or of a guest who never came, or the difference after an early departure. Cash is taken out of your own open shift. To refund the deposit of a booking that is still active, cancel the booking first.</li>
+</ul>
 <div class="box rule"><span class="tag">Accounting</span><p>Every folio payment, closed POS order and PAID settlement is posted to the hotel's double-entry ledger in the same moment. A mistake is corrected by a reversing entry, never by editing.</p></div>
 
 <h3 id="guests">Guests</h3>
