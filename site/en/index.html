@@ -226,6 +226,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ol class="steps">
   <li>Press <span class="ui">Check out</span> on the guest's card.</li>
   <li>If money is still owed, the dialog shows <b>Balance due now</b>. Record the payment in the folio first (see <a href="#folio">Folio</a>), or press <span class="ui">Check out anyway</span>: the debt stays on the booking and appears in the night audit under <i>Unpaid balances</i>.</li>
+  <li>If the guest has a room-service or spa order nobody has closed, the dialog says <b>An order is not on the bill yet</b> with a link to it. Close it first (charge it to the room or take the payment): after check-out it can no longer be charged to the room.</li>
   <li>The room is marked dirty for housekeeping.</li>
 </ol>
 <p>For a guest staying past check-out the dialog shows two amounts: <i>Owed now ฿… (incl. tonight)</i> and <i>Balance after check-out ฿…</i>, which is lower because tonight's night is not charged when they leave today.</p>
@@ -336,6 +337,7 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li><b>Not arrived — mark no-show or cancel</b>: dates are over and the guest never came. They cannot be checked in as they are: mark no-show or cancel, or, if the guest is still coming, change the dates first.</li>
   <li><b>Missed departures</b>: still checked in on or after their departure date. <i>Overstaying · N nights (incl. tonight) charged</i> counts the nights past check-out; each is charged to the booking at the room type's price for that date and is in its balance. Check out, or extend the stay: the nights it covers become ordinary nights of the booking, priced by the extension.</li>
   <li><b>Unpaid balances</b>: finished stays that still owe money.</li>
+  <li><b>Open orders of guests not in the house</b>: room-service or spa orders nobody closed before the guest left. Shown only when there are some. Open the order to take the payment, or ask a manager to cancel it.</li>
 </ul>
 <p>The room on each row is the one of the date you are reviewing: for a guest who moved, the room they were in that night.</p>
 <figure><img src="../img/a-night-audit.jpg" width="1280" height="1368" alt="Night audit" loading="lazy"><figcaption><span class="ui">Close day</span> records that the day was reviewed, with optional notes. It locks nothing: items can still be fixed afterwards.</figcaption></figure>
