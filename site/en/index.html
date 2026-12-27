@@ -671,7 +671,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ol class="steps">
   <li>A manager opens <b>Staff → Notification channels</b> and presses <span class="ui">Link Telegram</span> next to the person.</li>
   <li>A QR code and link appear, valid for 15 minutes. The employee scans it with their phone; Telegram opens the bot and links the chat. No password is needed.</li>
-  <li>The row shows <i>Linked</i>. The language can be set per person. <span class="ui">Unlink</span> removes it.</li>
+  <li>The row shows <i>Linked</i>. The language can be set per person. <span class="ui">Unlink</span> removes it. If another chat was linked before, it gets a message that it was replaced.</li>
+  <li>The Telegram of an administrator and of the HR director can be linked and unlinked by an administrator only.</li>
 </ol>
 <figure><img src="../img/a-notif-staff.jpg" width="1280" height="1358" alt="Notification channels" loading="lazy"><figcaption>Notification channels. On this demo server Telegram is not configured, so linking is disabled.</figcaption></figure>
 <figure><img src="../img/a-notifications.jpg" width="1280" height="1543" alt="Notifications log" loading="lazy"><figcaption><b>Notifications</b> (ADMIN): the log of every message, to whom, its text and delivery state. Here they wait because no bot is set up.</figcaption></figure>
@@ -814,7 +815,7 @@ Reason: Family visiting from Bangkok
 <figure class="half"><img src="../img/a-tax-rates.jpg" width="1280" height="650" alt="Tax rates settings" loading="lazy"><figcaption>Tax rates (ADMIN): one card for the service charge and one for VAT, each saved on its own.</figcaption></figure>
 
 <h3 id="history">History (audit log)</h3>
-<p><b>Reports → History</b> (MANAGER+) is a read-only record of significant actions: bookings, payments, prices, orders and voids, shifts, users, settings, roster and attendance corrections. Filter by staff email, action, entity and dates. Actions done by the system itself (for example the expiry of a website request) are shown as <b>System</b>; actions done through Telegram are marked "via Telegram".</p>
+<p><b>Reports → History</b> (MANAGER+) is a read-only record of significant actions: bookings, payments, prices, orders and voids, shifts, users, settings, roster. Entries about attendance, pay, sick leave, payslips and shift requests are shown to administrators only. Filter by staff email, action, entity and dates. Actions done by the system itself (for example the expiry of a website request) are shown as <b>System</b>; actions done through Telegram are marked "via Telegram".</p>
 <figure><img src="../img/a-history.jpg" width="1280" height="800" alt="History" loading="lazy"><figcaption>Nothing in History can be edited or deleted.</figcaption></figure>
 
 <h2 id="guest-side"><span class="num">10</span>The guest side</h2>

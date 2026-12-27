@@ -676,7 +676,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ol class="steps">
   <li>ผู้จัดการเปิด <b>Staff → Notification channels</b> แล้วกด <span class="ui">Link Telegram</span> ข้างชื่อพนักงาน</li>
   <li>QR code และลิงก์จะปรากฏ ใช้ได้ 15 นาที พนักงานสแกนด้วยโทรศัพท์ Telegram จะเปิดบอทและเชื่อมแชท ไม่ต้องใช้รหัสผ่าน</li>
-  <li>แถวจะแสดง <i>Linked</i> ตั้งภาษาได้รายบุคคล <span class="ui">Unlink</span> ยกเลิกการเชื่อม</li>
+  <li>แถวจะแสดง <i>Linked</i> ตั้งภาษาได้รายบุคคล <span class="ui">Unlink</span> ยกเลิกการเชื่อม หากเคยเชื่อมแชทอื่นไว้ แชทเดิมจะได้รับข้อความว่าถูกแทนที่แล้ว</li>
+  <li>Telegram ของผู้ดูแลระบบและผู้อำนวยการ HR เชื่อมและยกเลิกได้โดย ADMIN เท่านั้น</li>
 </ol>
 <figure><img src="../img/a-notif-staff.jpg" width="1280" height="1358" alt="Notification channels" loading="lazy"><figcaption>Notification channels บนเซิร์ฟเวอร์ทดลองนี้ยังไม่ได้ตั้งค่า Telegram ปุ่มเชื่อมจึงใช้ไม่ได้</figcaption></figure>
 <figure><img src="../img/a-notifications.jpg" width="1280" height="1543" alt="บันทึกการแจ้งเตือน" loading="lazy"><figcaption><b>Notifications</b> (ADMIN): บันทึกทุกข้อความ ส่งถึงใคร ข้อความ และสถานะการส่ง ที่นี่ข้อความยังรอเพราะยังไม่ได้ตั้งค่าบอท</figcaption></figure>
@@ -819,7 +820,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <figure class="half"><img src="../img/a-tax-rates.jpg" width="1280" height="650" alt="ตั้งค่า Tax rates" loading="lazy"><figcaption>Tax rates (ADMIN): หนึ่งการ์ดสำหรับค่าบริการและหนึ่งการ์ดสำหรับ VAT บันทึกแยกกัน</figcaption></figure>
 
 <h3 id="history">History (บันทึกการตรวจสอบ)</h3>
-<p><b>Reports → History</b> (MANAGER ขึ้นไป) เป็นบันทึกแบบอ่านอย่างเดียวของการดำเนินการสำคัญ: การจอง การชำระ ราคา ออร์เดอร์และการยกเลิกรายการ กะ ผู้ใช้ การตั้งค่า ตารางงาน และการแก้ไขการลงเวลา กรองด้วยอีเมลพนักงาน การดำเนินการ ประเภทข้อมูล และวันที่ การดำเนินการที่ระบบทำเอง (เช่น คำขอจากเว็บไซต์หมดอายุ) แสดงเป็น <b>System</b> การดำเนินการผ่าน Telegram มีเครื่องหมาย "via Telegram"</p>
+<p><b>Reports → History</b> (MANAGER ขึ้นไป) เป็นบันทึกแบบอ่านอย่างเดียวของการดำเนินการสำคัญ: การจอง การชำระ ราคา ออร์เดอร์และการยกเลิกรายการ กะ ผู้ใช้ การตั้งค่า และตารางงาน รายการเกี่ยวกับการลงเวลา ค่าจ้าง การลาป่วย สลิปเงินเดือน และคำขอเปลี่ยนกะ แสดงเฉพาะ ADMIN กรองด้วยอีเมลพนักงาน การดำเนินการ ประเภทข้อมูล และวันที่ การดำเนินการที่ระบบทำเอง (เช่น คำขอจากเว็บไซต์หมดอายุ) แสดงเป็น <b>System</b> การดำเนินการผ่าน Telegram มีเครื่องหมาย "via Telegram"</p>
 <figure><img src="../img/a-history.jpg" width="1280" height="800" alt="History" loading="lazy"><figcaption>ไม่มีสิ่งใดใน History ที่แก้ไขหรือลบได้</figcaption></figure>
 
 <h2 id="guest-side"><span class="num">10</span>ฝั่งแขก</h2>
