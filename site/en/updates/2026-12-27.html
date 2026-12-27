@@ -164,6 +164,16 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
   <li><b>Orders not closed before check-out.</b> For CASHIER and above. If a guest still has an open room-service or spa order, the check-out window now says so with a link to it, and orders left open after the guest has gone are listed in the night audit under <i>Open orders of guests not in the house</i>. <a href="../index.html#today">Today board</a>.</li>
   <li>Saving a note on a booking page that was opened before the guest paid no longer turns <i>Room paid</i> back into <i>Confirmed</i>.</li>
   <li>A SiteMinder reservation that the guest changed before our first import is now created here instead of being skipped.</li>
+  <li><b>Paying the room of an overstaying guest.</b> A payment that covers the room but not yet the nights past check-out is now accepted.</li>
+  <li>The booking window on the calendar shows the nights past check-out as their own line, so the lines add up to the balance.</li>
+</ul>
+</section>
+<section data-area="rooms"><h3 class="area">Rooms</h3>
+<h4>Fixed</h4>
+<ul>
+  <li><b>Maintenance tasks say how long the room is blocked.</b> The coral dot is shown only while the room is off sale. When the block has ended and the task is still open, the task says so. <a href="../index.html#maintenance">Maintenance</a>.</li>
+  <li>Photos taken one after another on a phone are all kept in a new problem report; each one used to replace the one before.</li>
+  <li>Blocking a room now also warns about a guest who is still in it past check-out or is waiting there for a new room.</li>
 </ul>
 </section>
 <section data-area="restaurant"><h3 class="area">Restaurant</h3>
@@ -172,6 +182,9 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
   <li>If the connection drops while an order is started or an item is added, the ticket is checked first, so a second order or an extra dish is not added.</li>
   <li>A table with an open order can no longer be moved into or out of the spa. When a table cannot be deleted, the reason is shown.</li>
   <li>If someone adds an item while you are taking the payment, the order is not closed for a sum you have not seen: the new total is shown and you confirm again.</li>
+  <li><b>The room is shown on room-service and spa orders.</b> <i>Room 104</i> is on the kitchen and bar tickets, in the list of open tickets and on the order. <a href="../index.html#orders">Taking an order</a>.</li>
+  <li><b>No printer, no silence.</b> If the kitchen or the bar has no active printer, the order says that no ticket was printed there, so you can tell them in person.</li>
+  <li>On a phone, a failed action on an order is shown next to the Send button, not at the top of the page.</li>
 </ul>
 </section>
 <section data-area="spa"><h3 class="area">Spa</h3>
@@ -196,6 +209,7 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <h4>Fixed</h4>
 <ul>
   <li>The Dashboard opens faster.</li>
+  <li>The Dashboard figure for restaurant and spa bills put on rooms is now called <i>Charged to rooms this month</i>: it includes the ones already paid.</li>
   <li>The revenue export and the forecast take a period of up to 366 days.</li>
 </ul>
 </section>
