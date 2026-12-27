@@ -67,6 +67,7 @@
 <p><b>Front desk → Today</b> is the desk's to-do list for the hotel day: who is arriving, who is leaving, and who is in the house. It lists only open work; a guest who has already checked in disappears from <i>Arriving today</i>. An arrival who has not paid yet shows <i>To pay at check-in ฿…</i>; <i>฿… owed</i> in red appears only for a debt that has fallen due.</p>
 <figure><img src="img/a-today.jpg" alt="Today board" loading="lazy"><figcaption><b>Today.</b> Each card shows the room, the balance owed and warnings: <span class="ui">No room assigned</span>, <span class="ui">Room not clean</span>, or <i>1 day overdue</i> for a guest still checked in after their departure date.</figcaption></figure>
 <p><b>Room conflicts today.</b> When something about today's rooms needs the desk, a block at the top of Today lists it, each line with a link to the booking: a guest past check-out in a room somebody arrives in, a move into a room that is still occupied, a move with no room chosen, an arrival with no room. An arrival into the room of a guest due out today is shown in grey, as information. With nothing to list the block is not there. The directors' morning summary counts the same lines (<i>Room conflicts: N</i>, with room numbers only).</p>
+<p><b>Arrivals after midnight.</b> A guest who was due yesterday and has not come yet stays at the top of <i>Arriving today</i> until 06:00, marked <i>Was due yesterday (27 Dec 2026)</i>. Check them in there as usual. After 06:00 they are in the night audit, where the desk marks a no-show or cancels.</p>
 <h4>Check in</h4>
 <ol class="steps">
   <li>Find the guest under <b>Arriving today</b> and press <span class="ui">Check in</span>.</li>
@@ -197,7 +198,7 @@
 <figure><img src="img/a-night-audit.jpg" alt="Night audit" loading="lazy"><figcaption><span class="ui">Close day</span> records that the day was reviewed, with optional notes. It locks nothing: items can still be fixed afterwards.</figcaption></figure>
 
 <h3 id="guest-emails">Guest emails (ADMIN)</h3>
-<p><b>Front desk → Settings → Guest emails</b> switches on three automated emails, sent once a day at 10:00: <b>Pre-arrival</b> (N days before check-in), <b>Post-stay</b> (N days after check-out, with an optional review link) and <b>Win-back</b> (N months after the last stay). They go only to guests with a verified website account who have not unsubscribed, never to a card typed in at the desk.</p>
+<p><b>Front desk → Settings → Guest emails</b> switches on three automated emails, sent once a day at 10:00: <b>Pre-arrival</b> (N days before check-in), <b>Post-stay</b> (N days after check-out, with an optional review link; only to a guest who was checked out in the system) and <b>Win-back</b> (N months after the last stay). They go only to guests with a verified website account who have not unsubscribed, never to a card typed in at the desk.</p>
 <figure class="half"><img src="img/a-lifecycle-emails.jpg" alt="Guest emails settings" loading="lazy"><figcaption>All three are off until an administrator turns them on.</figcaption></figure>
 
 <h3 id="siteminder">SiteMinder (OTA) import</h3>
@@ -672,13 +673,13 @@ Reason: Family visiting from Bangkok
 <figure class="half"><img src="img/a-tax-rates.jpg" alt="Tax rates settings" loading="lazy"><figcaption>Tax rates (ADMIN): one card for the service charge and one for VAT, each saved on its own.</figcaption></figure>
 
 <h3 id="history">History (audit log)</h3>
-<p><b>Reports → History</b> (MANAGER+) is a read-only record of significant actions: bookings, payments, prices, orders and voids, shifts, users, settings, roster. Entries about attendance, pay, sick leave, payslips and shift requests are shown to administrators only. Filter by staff email, action, entity and dates. Actions done by the system itself (for example the expiry of a website request) are shown as <b>System</b>; actions done through Telegram are marked "via Telegram".</p>
+<p><b>Reports → History</b> (MANAGER+) is a read-only record of significant actions: bookings, payments, prices, orders and voids, shifts, users, settings, roster, deleted room types, and changes to tables and printers. Entries about attendance, pay, sick leave, payslips and shift requests are shown to administrators only. Filter by staff email, action, entity and dates. Actions done by the system itself (for example the expiry of a website request) are shown as <b>System</b>; actions done through Telegram are marked "via Telegram".</p>
 <figure><img src="img/a-history.jpg" alt="History" loading="lazy"><figcaption>Nothing in History can be edited or deleted.</figcaption></figure>
 
 <h2 id="guest-side"><span class="num">10</span>The guest side</h2>
 <p>Staff should know what guests see, because guests will ask about it.</p>
 <ul>
-  <li><b>Website booking.</b> A guest picks dates, sees the server's price for the whole stay and sends a request. It arrives as <b>Tentative</b> and needs confirming at the desk within 2 business days. Up to eight attempts per hour per visitor.</li>
+  <li><b>Website booking.</b> A guest picks dates, sees the server's price for the whole stay and sends a request. It arrives as <b>Tentative</b> and needs confirming at the desk within 2 business days. Up to eight attempts per hour per visitor. If the guest's connection drops, sending the same request again does not make a second booking; the same goes for room service and orders from the table's QR code.</li>
   <li><b>Guest account.</b> Registration with email verification. The account shows the guest's bookings and lets them order room service and book the gym while checked in.</li>
   <li><b>Room service and table QR.</b> The guest orders from their phone. The order appears on the POS like any other and prints in the kitchen and bar.</li>
 </ul>
