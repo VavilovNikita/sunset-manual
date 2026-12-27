@@ -9,8 +9,8 @@
     "th": "27 ธันวาคม 2026"
    },
    "summary": {
-    "en": "Front desk: a restaurant or spa bill charged to a room that is already paid now shows as owed and can be collected.",
-    "th": "แผนกต้อนรับ: บิลร้านอาหารหรือสปาที่ลงบัญชีห้องซึ่งชำระค่าห้องแล้ว ตอนนี้แสดงเป็นยอดค้างชำระและเก็บเงินได้"
+    "en": "Front desk: a restaurant or spa bill charged to a room that is already paid now shows as owed; new rules for paid bookings. Fewer double payments and orders when the connection drops.",
+    "th": "แผนกต้อนรับ: บิลร้านอาหารหรือสปาที่ลงบัญชีห้องซึ่งชำระค่าห้องแล้ว ตอนนี้แสดงเป็นยอดค้างชำระ มีกฎใหม่สำหรับการจองที่ชำระแล้ว และลดการบันทึกการชำระหรือออร์เดอร์ซ้ำเมื่อสัญญาณหลุด"
    },
    "page": {
     "en": "en/updates/2026-12-27.html",

@@ -1,9 +1,47 @@
 <!--
-summary: Front desk: a restaurant or spa bill charged to a room that is already paid now shows as owed and can be collected.
+summary: Front desk: a restaurant or spa bill charged to a room that is already paid now shows as owed; new rules for paid bookings. Fewer double payments and orders when the connection drops.
 -->
 <section data-area="front-desk">
+<h4>New</h4>
+<ul>
+  <li><b>Paid bookings follow the price.</b> For CASHIER and above. After an early departure without charging the unused nights the room stays paid and the difference is a credit. Undoing a move, or extending the stay of a guest who has not come, reopens the booking if the price goes up. If the price falls to what was already collected, the booking becomes <i>Room paid</i> by itself. A guest who never came cannot be marked paid: check them in first if they arrive. <a href="{manual}#booking-page">Booking page</a>.</li>
+</ul>
 <h4>Fixed</h4>
 <ul>
   <li><b>Charges after the room was paid.</b> A restaurant, bar or spa bill charged to the room of a <i>Room paid</i> guest now shows in <b>Balance due</b>, at check-out and in the night audit, and the payment can be recorded. Guests who have already left without paying such a bill now appear in the night audit under <i>Unpaid balances</i>. <a href="{manual}#folio">Folio and payments</a>.</li>
+  <li>If the connection drops while a payment is being recorded, the booking page checks whether it went through before asking you to try again.</li>
+  <li>If charges, payments, rooms or history could not be loaded, the page says so instead of showing an empty list.</li>
+  <li>Selecting text in a window and letting go of the mouse outside it no longer closes the window.</li>
+</ul>
+</section>
+<section data-area="restaurant">
+<h4>Fixed</h4>
+<ul>
+  <li>If the connection drops while an order is started or an item is added, the ticket is checked first, so a second order or an extra dish is not added.</li>
+  <li>A table with an open order can no longer be moved into or out of the spa. When a table cannot be deleted, the reason is shown.</li>
+</ul>
+</section>
+<section data-area="spa">
+<h4>Fixed</h4>
+<ul>
+  <li>A spa table with booked treatments can no longer be switched off or moved out of the spa: the treatments used to disappear from the schedule. <a href="{manual}#spa-other">Table map, treatments and tables</a>.</li>
+</ul>
+</section>
+<section data-area="staff">
+<h4>Fixed</h4>
+<ul>
+  <li>Roster tabs fit on a phone, and the Excel roster uses the same shift colours as the screen.</li>
+</ul>
+</section>
+<section data-area="reports">
+<h4>Fixed</h4>
+<ul>
+  <li>The Dashboard opens faster.</li>
+</ul>
+</section>
+<section data-area="guest-site">
+<h4>Fixed</h4>
+<ul>
+  <li>The map on the Contact page is shown again.</li>
 </ul>
 </section>
