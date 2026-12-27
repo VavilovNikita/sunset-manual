@@ -366,13 +366,14 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h3 id="maintenance">Maintenance</h3>
 <p><b>Rooms → Maintenance</b> is open to every staff member: whoever notices a problem reports it. Press <span class="ui">+ Report a problem</span>, choose the room, describe the problem and add photos.</p>
 <div class="grid2">
-<figure><img src="../img/a-maintenance.jpg" width="1280" height="800" alt="Room tasks list" loading="lazy"><figcaption>Tasks: <i>Open</i>, <i>In progress</i>, <i>Done</i>. A coral dot means the room is blocked.</figcaption></figure>
+<figure><img src="../img/a-maintenance.jpg" width="1280" height="800" alt="Room tasks list" loading="lazy"><figcaption>Tasks: <i>Open</i>, <i>In progress</i>, <i>Done</i>. A coral dot means the room is blocked today.</figcaption></figure>
 <figure><img src="../img/i-maintenance-task.jpg" width="1280" height="800" alt="Task opened with Start and Mark done" loading="lazy"><figcaption>An engineer (or a manager) presses <span class="ui">Start</span> and <span class="ui">Mark done</span>.</figcaption></figure>
 </div>
 <ul>
   <li>A manager can <b>block the room</b> from a task (dates, reason, who closes it: engineer or housekeeper). A blocked room is out of sale on those dates.</li>
   <li>A block is created even when a guest is booked in the room, with a warning naming the booking: the broken air conditioner is a fact, and the desk decides what to do with the guest.</li>
   <li>Closing a task shortens its block to end yesterday at the latest, so the room returns to sale; a block that already ended is not extended.</li>
+  <li>An open task says until when the room is blocked. If the block has ended and the work is not done, it says the room is back on sale: block the room again on its room type's page (<b>Rooms → Settings → Rooms</b>) if it must stay closed.</li>
   <li>The engineer can do the same from Telegram (<a href="#bot">Tasks</a> screen).</li>
 </ul>
 
@@ -398,7 +399,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h2 id="pos"><span class="num">4</span>Restaurant POS</h2>
 
 <h3 id="pos-board">Tables board and floor map</h3>
-<p><b>Restaurant → POS</b> (admin) and <code>/pos</code> (phone) show every table by zone. A table with an order shows its status and total. <i>Open tickets</i> (<i>No table</i> on the phone) holds orders without a table, such as takeaway or a guest at the pool bar.</p>
+<p><b>Restaurant → POS</b> (admin) and <code>/pos</code> (phone) show every table by zone. A table with an order shows its status and total. <i>Open tickets</i> (<i>No table</i> on the phone) holds orders without a table, such as takeaway or a guest at the pool bar. A room-service or spa order is listed by its room (<i>Room 104</i>).</p>
 <figure><img src="../img/a-pos.jpg" width="1280" height="1068" alt="Tables and tickets board" loading="lazy"><figcaption>The coral banner counts print jobs that did not print. "Not printed" always means failed plus still retrying.</figcaption></figure>
 <figure><img src="../img/a-pos-map.jpg" width="1280" height="800" alt="Restaurant floor map" loading="lazy"><figcaption><b>Floor map</b> (<span class="ui">Floor map →</span>): the same tables on the restaurant plan. Sea green is free, dark has an open order. Double-click (or tap) a table to open its order.</figcaption></figure>
 
@@ -407,7 +408,7 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>Tap a table. Nothing is created yet: the order exists only when the first item is added.</li>
   <li>Choose a category and tap items; each tap adds one. Use <b>✎</b> to add an item with a note ("no ice", "medium spicy").</li>
   <li>Adjust with <b>−</b> / <b>+</b> or <span class="ui">Remove</span> while the line has not been sent.</li>
-  <li>Press <span class="ui">Send to kitchen</span>. Kitchen items print on the kitchen printer, drinks on the bar printer. The button stays in place as <span class="ui">Sent ✓</span>.</li>
+  <li>Press <span class="ui">Send to kitchen</span>. Kitchen items print on the kitchen printer, drinks on the bar printer. The button stays in place as <span class="ui">Sent ✓</span>. If the kitchen or the bar has no active printer, the order says that no ticket was printed there: tell them in person.</li>
   <li>More items can be added to a sent order; they are sent and printed when added.</li>
 </ol>
 <figure><img src="../img/r-cashier-order.jpg" width="1280" height="912" alt="Order ticket" loading="lazy"><figcaption><b>Order ticket</b> on the desktop: menu on the left, order on the right. Every order has a receipt number (<i>Order #5</i>) and a reference.</figcaption></figure>
@@ -743,7 +744,7 @@ Reason: Family visiting from Bangkok
 <h2 id="reports"><span class="num">9</span>Reports</h2>
 
 <h3 id="dashboard">Dashboard</h3>
-<figure><img src="../img/a-dashboard.jpg" width="1280" height="800" alt="Dashboard" loading="lazy"><figcaption><b>Dashboard</b> (CASHIER+): bookings today and this week, occupancy for the next 30 days, room payments collected this month, POS revenue collected (cash, card, other), charges to rooms not yet collected, staff on shift and staffing gaps (ADMIN and the HR director), terminal status (ADMIN) and maintenance.</figcaption></figure>
+<figure><img src="../img/a-dashboard.jpg" width="1280" height="800" alt="Dashboard" loading="lazy"><figcaption><b>Dashboard</b> (CASHIER+): bookings today and this week, occupancy for the next 30 days, room payments collected this month, POS revenue collected (cash, card, other), restaurant and spa bills charged to rooms this month (paid since or not), staff on shift and staffing gaps (ADMIN and the HR director), terminal status (ADMIN) and maintenance.</figcaption></figure>
 <p>Room money on the dashboard is <b>money actually recorded</b> at the desk (folio payments), never a sum of booking prices. Room charges are shown separately because they are not money in hand until the guest pays at check-out.</p>
 
 <h3 id="reports-tabs">Reports</h3>
