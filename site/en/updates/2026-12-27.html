@@ -144,7 +144,7 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <nav class="toc" aria-label="Releases">
 <div class="lang"><a aria-current="page">English</a><a href="../../th/updates/2026-12-27.html">ภาษาไทย</a></div>
 <p class="back"><a href="../index.html">&larr; Back to the manual</a></p>
-<details open><summary><a href="index.html">What's new</a></summary><ol><li><a href="2026-12-28.html">28 December 2026</a></li><li><a href="2026-12-27.html" aria-current="page">27 December 2026</a></li><li><a href="2026-12-25.html">25 December 2026</a></li><li><a href="2026-12-21.html">21 December 2026</a></li><li><a href="2026-12-20.html">20 December 2026</a></li><li><a href="2026-12-19.html">19 December 2026</a></li><li><a href="2026-12-18.html">18 December 2026</a></li><li><a href="2026-12-12.html">12 December 2026</a></li><li><a href="2026-12-04.html">4 December 2026</a></li><li><a href="2026-12-03.html">3 December 2026</a></li><li><a href="2026-12-01.html">1 December 2026</a></li><li><a href="2026-11-29.html">29 November 2026</a></li><li><a href="2026-11-28.html">28 November 2026</a></li><li><a href="2026-11-23-week.html">Week of 23 November 2026</a></li><li><a href="2026-11-16-week.html">Week of 16 November 2026</a></li></ol></details>
+<details open><summary><a href="index.html">What's new</a></summary><ol><li><a href="2026-12-27.html" aria-current="page">27 December 2026</a></li><li><a href="2026-12-25.html">25 December 2026</a></li><li><a href="2026-12-21.html">21 December 2026</a></li><li><a href="2026-12-20.html">20 December 2026</a></li><li><a href="2026-12-19.html">19 December 2026</a></li><li><a href="2026-12-18.html">18 December 2026</a></li><li><a href="2026-12-12.html">12 December 2026</a></li><li><a href="2026-12-04.html">4 December 2026</a></li><li><a href="2026-12-03.html">3 December 2026</a></li><li><a href="2026-12-01.html">1 December 2026</a></li><li><a href="2026-11-29.html">29 November 2026</a></li><li><a href="2026-11-28.html">28 November 2026</a></li><li><a href="2026-11-23-week.html">Week of 23 November 2026</a></li><li><a href="2026-11-16-week.html">Week of 16 November 2026</a></li></ol></details>
 </nav>
 <main>
 <article class="update"><h1>27 December 2026</h1>
@@ -152,6 +152,7 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <h4>New</h4>
 <ul>
   <li><b>Paid bookings follow the price.</b> For CASHIER and above. After an early departure without charging the unused nights the room stays paid and the difference is a credit. Undoing a move, or extending the stay of a guest who has not come, reopens the booking if the price goes up. If the price falls to what was already collected, the booking becomes <i>Room paid</i> by itself. A guest who never came cannot be marked paid: check them in first if they arrive. <a href="../index.html#booking-page">Booking page</a>.</li>
+  <li><b>Late arrivals stay on Today.</b> For CASHIER and above. A guest who was due yesterday and has not come yet is at the top of <i>Arriving today</i> until 06:00, marked <i>Was due yesterday</i>, and is checked in from there. After 06:00 they are in the night audit. <a href="../index.html#today">Today board</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
@@ -159,6 +160,7 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
   <li>If the connection drops while a payment is being recorded, the booking page checks whether it went through before asking you to try again.</li>
   <li>If charges, payments, rooms or history could not be loaded, the page says so instead of showing an empty list.</li>
   <li>Selecting text in a window and letting go of the mouse outside it no longer closes the window.</li>
+  <li>The automatic post-stay email goes only to guests who were checked out, not to guests who never came or are still in the room.</li>
 </ul>
 </section>
 <section data-area="restaurant"><h3 class="area">Restaurant</h3>
@@ -177,10 +179,16 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <section data-area="staff"><h3 class="area">Staff</h3>
 <h4>Fixed</h4>
 <ul>
+  <li><b>Staff data in History.</b> Entries about attendance, pay, sick leave, payslips and shift requests are now shown to administrators only, like the pages themselves. <a href="../index.html#history">History</a>.</li>
+  <li><b>Telegram of administrators and the HR director</b> can be linked and unlinked by an administrator only. When anyone's Telegram is linked to another chat, the old chat gets a message. <a href="../index.html#notif-link">Linking Telegram</a>.</li>
   <li>Roster tabs fit on a phone, and the Excel roster uses the same shift colours as the screen.</li>
 </ul>
 </section>
 <section data-area="reports"><h3 class="area">Reports</h3>
+<h4>New</h4>
+<ul>
+  <li><b>More in History.</b> For MANAGER and above. Creating, changing or deleting a table or a printer, and deleting a room type, are recorded with who did it. <a href="../index.html#history">History</a>.</li>
+</ul>
 <h4>Fixed</h4>
 <ul>
   <li>The Dashboard opens faster.</li>
@@ -190,9 +198,10 @@ article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing:
 <h4>Fixed</h4>
 <ul>
   <li>The map on the Contact page is shown again.</li>
+  <li>A booking request, a room-service order or an order from the table's QR code sent again after a lost connection is not made twice.</li>
 </ul>
 </section>
-</article><div class="pn"><a class="prev" href="2026-12-25.html">&larr; Older: 25 December 2026</a><a class="next" href="2026-12-28.html">Newer: 28 December 2026 &rarr;</a></div><p class="top"><a href="../index.html">&larr; Back to the manual</a> &middot; <a href="index.html">What's new</a></p>
+</article><div class="pn"><a class="prev" href="2026-12-25.html">&larr; Older: 25 December 2026</a></div><p class="top"><a href="../index.html">&larr; Back to the manual</a> &middot; <a href="index.html">What's new</a></p>
 </main>
 </div>
 </body>

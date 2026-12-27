@@ -2,22 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "id": "2026-12-28",
-   "date": "2026-12-28",
-   "title": {
-    "en": "28 December 2026",
-    "th": "28 ธันวาคม 2026"
-   },
-   "summary": {
-    "en": "Front desk: a guest who was due yesterday stays on Today until 06:00. A guest's booking or order sent twice on a bad connection is no longer doubled, and History now covers tables, printers and deleted room types.",
-    "th": "แผนกต้อนรับ: แขกที่ควรมาถึงเมื่อวานยังอยู่ใน Today จนถึง 06:00 คำขอจองหรือออร์เดอร์ของแขกที่ส่งซ้ำเพราะสัญญาณหลุดจะไม่ถูกบันทึกสองครั้ง และ History บันทึกโต๊ะ เครื่องพิมพ์ และการลบประเภทห้องแล้ว"
-   },
-   "page": {
-    "en": "en/updates/2026-12-28.html",
-    "th": "th/updates/2026-12-28.html"
-   }
-  },
-  {
    "id": "2026-12-27",
    "date": "2026-12-27",
    "title": {
