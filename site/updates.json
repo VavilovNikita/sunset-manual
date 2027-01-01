@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2027-01-01",
+   "date": "2027-01-01",
+   "title": {
+    "en": "1 January 2027",
+    "th": "1 มกราคม 2027"
+   },
+   "summary": {
+    "en": "Front desk: an administrator can cancel a wrong payment and record a refund, and cash for a booking needs an open cash shift.",
+    "th": "แผนกต้อนรับ: ผู้ดูแลระบบยกเลิกการชำระที่บันทึกผิดและบันทึกการคืนเงินได้ และการรับเงินสดของการจองต้องมีกะเงินสดที่เปิดอยู่"
+   },
+   "page": {
+    "en": "en/updates/2027-01-01.html",
+    "th": "th/updates/2027-01-01.html"
+   }
+  },
+  {
    "id": "2026-12-27",
    "date": "2026-12-27",
    "title": {
