@@ -12,6 +12,8 @@ summary: A large update: a New booking button and the website requests to answer
   <li><b>Two people, one booking.</b> For CASHIER and above. If a colleague changed the dates or the room meanwhile, your change is not made and the screen says what the booking is now. <a href="{manual}#calendar">Booking calendar</a>.</li>
   <li><b>Double guest cards.</b> A new card with the same email, phone or name as another one warns first (CASHIER and above). <i>Merge with another card</i> joins two cards of one guest (MANAGER and above, cannot be undone). <a href="{manual}#guests">Guests</a>.</li>
   <li><b>Esc closes dialogs and side panels.</b> For everyone. If you have typed something, it asks <i>Close without saving?</i> first. <a href="{manual}#conventions">Conventions</a>.</li>
+  <li><b>Booking page in a new order.</b> For CASHIER and above. The room, dates and party are under the guest's name, and the folio is on the right beside check-in and check-out. <a href="{manual}#booking-page">Booking page</a>.</li>
+  <li><b>Check out from the night audit.</b> For CASHIER and above, on the row of a missed departure. <a href="{manual}#night-audit">Night audit</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
@@ -20,6 +22,8 @@ summary: A large update: a New booking button and the website requests to answer
   <li>A click beside the New booking form no longer closes it and loses what was typed.</li>
   <li>The property map no longer shows a room as ready to sell while a booking has it tonight and the guest has not come. It is marked <i>Held by a booking, guest not here</i>, with a link to that booking. <a href="{manual}#property-map">Property map</a>.</li>
   <li>Emails about new bookings go only to people whose account is active, and a slow mail service no longer holds up the booking screens.</li>
+  <li>Today, Bookings, the calendar and the dashboard open faster, and lists keep the same order every time.</li>
+  <li>Lists fit a phone and a tablet: what does not fit as a column is shown under the name.</li>
 </ul>
 </section>
 <section data-area="rooms">
@@ -27,6 +31,7 @@ summary: A large update: a New booking button and the website requests to answer
 <ul>
   <li><b>Extend the block.</b> For MANAGER and ADMIN, on a maintenance task whose repair takes longer. When a block has run out, <i>Block this room</i> is there again. <a href="{manual}#maintenance">Maintenance</a>.</li>
   <li><b>First photo of a room type.</b> For MANAGER and ADMIN. <i>Make this the first photo</i> chooses the one guests see first. <a href="{manual}#room-types">Room types</a>.</li>
+  <li><b>Prices for chosen nights of the week.</b> For MANAGER and ADMIN, in <i>Set a price range</i>: leave only Fri and Sat ticked for a weekend price. <a href="{manual}#rates">Rates &amp; availability</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
@@ -40,6 +45,9 @@ summary: A large update: a New booking button and the website requests to answer
   <li><b>Charge to room by number.</b> For CASHIER and above. Type the room number or the name; the list shows everyone in the house by room. The receipt shows the room number. <a href="{manual}#payment">Taking payment</a>.</li>
   <li><b>Two waiters at one table.</b> For WAITER and above. If the table already has an order, the screen asks whether to open it or start a separate bill. <a href="{manual}#orders">Taking an order</a>.</li>
   <li><b>Printer address.</b> For MANAGER and ADMIN. Only an address on the hotel network is accepted, and the test page prints a line of Thai to check the code page. <a href="{manual}#printing">Printers</a>.</li>
+  <li><b>Sold out with one press.</b> For MANAGER and ADMIN. The button beside an item on the Menu page takes it off sale and brings it back. <a href="{manual}#menu">Menu</a>.</li>
+  <li><b>Order of the menu categories.</b> For MANAGER and ADMIN. <i>Arrange categories</i> sets one order for the order screen, the Menu page and the guests' menu. <a href="{manual}#menu">Menu</a>.</li>
+  <li><b>Cash for bookings in a shift.</b> For CASHIER and above. The shift shows the money guests paid for their stay apart from the restaurant's, and both are in the expected cash. <a href="{manual}#shifts">Cash shifts</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
@@ -64,11 +72,15 @@ summary: A large update: a New booking button and the website requests to answer
   <li><b>Sign out on all devices.</b> For everyone, under Sign out: use it when a phone was lost. <a href="{manual}#signin">Signing in</a>.</li>
   <li><b>Issue all drafts.</b> For ADMIN and HR. Issues the month's payslips together, after naming the ones with zero net income. <a href="{manual}#payslips">Payslips</a>.</li>
   <li><b>Telegram bot.</b> Reject asks for a reason, which the employee sees (HR, ADMIN). Done on a task asks once before closing it (engineers, managers). <a href="{manual}#bot">Staff bot</a>.</li>
+  <li><b>Department and functions of a new user.</b> For ADMIN, chosen when the user is created; the department can be changed in the list. <a href="{manual}#users">Users</a>.</li>
+  <li><b>My account.</b> For everyone, under your email in the menu: change your own password there. <a href="{manual}#signin">Signing in</a>.</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
   <li><b>Re-importing a roster grid.</b> Only the cells edited in the file are written, so deleted shifts no longer come back (ADMIN). <a href="{manual}#roster">Roster</a>.</li>
   <li>The bot no longer says a shift was missed while the fingerprint terminal is not working.</li>
+  <li>When no fingerprint terminal is answering, the Today board and the dashboard say so and call nobody late or missed (ADMIN, HR).</li>
+  <li>Patterns no longer ask for the number of working days, which changed nothing, and the unused Pay rates tab is gone (ADMIN, HR).</li>
 </ul>
 </section>
 <section data-area="reports">
@@ -76,6 +88,7 @@ summary: A large update: a New booking button and the website requests to answer
 <ul>
   <li><b>Four new tabs: Forecast, Revenue statistic, Trial balance, Ledger.</b> For MANAGER and ADMIN. The revenue workbook for the bookkeeper is downloaded under Revenue statistic. <a href="{manual}#reports-tabs">Reports</a>.</li>
   <li><b>No-shows are out of the room reports.</b> For MANAGER and ADMIN. A booking marked no-show is no longer an occupied night or room revenue, in past months too. A past stay that nobody marked is still counted, so mark no-shows in the night audit. <a href="{manual}#reports-tabs">Reports</a>.</li>
+  <li><b>Periods in one press.</b> For MANAGER and ADMIN. Today, Last 7 days, This month and Last month are beside the dates of a report. <a href="{manual}#reports-tabs">Reports</a>.</li>
 </ul>
 </section>
 <section data-area="pos">
@@ -92,6 +105,6 @@ summary: A large update: a New booking button and the website requests to answer
 <h4>New</h4>
 <ul>
   <li><b>Room service and table QR.</b> For everyone who answers guests. The guest collects dishes, can add a note and presses <i>Send order</i>; nothing is ordered before that. Room service shows the guest's orders of this stay. <a href="{manual}#guest-side">The guest side</a>.</li>
-  <li><b>Guest account.</b> For CASHIER and above. It shows the booking number, the number of guests, what the status means and the hotel's phone; <i>Forgot password?</i> is on the guest sign-in page. <a href="{manual}#guest-side">The guest side</a>.</li>
+  <li><b>Guest account.</b> For CASHIER and above. It shows the booking number, the number of guests, what the status means, what is left to pay, the room number during the stay and the hotel's phone; <i>Forgot password?</i> is on the guest sign-in page. <a href="{manual}#guest-side">The guest side</a>.</li>
 </ul>
 </section>
