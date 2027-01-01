@@ -2,6 +2,22 @@
  "version": 1,
  "entries": [
   {
+   "id": "2027-01-02",
+   "date": "2027-01-02",
+   "title": {
+    "en": "2 January 2027",
+    "th": "2 มกราคม 2027"
+   },
+   "summary": {
+    "en": "A large update: a New booking button and the website requests to answer on Today, a bill to print for the guest, QR dishes printing at once, charging to a room by its number, night shifts in the roster, a role for staff without the POS, and four new report tabs.",
+    "th": "อัปเดตครั้งใหญ่: ปุ่ม New booking และรายการคำขอจากเว็บไซต์ใน Today บิลสำหรับพิมพ์ให้แขก อาหารที่สั่งผ่าน QR พิมพ์ทันที ลงบัญชีห้องด้วยเลขห้อง กะกลางคืนในตารางงาน บทบาทสำหรับพนักงานที่ไม่ใช้ POS และแท็บรายงานใหม่สี่แท็บ"
+   },
+   "page": {
+    "en": "en/updates/2027-01-02.html",
+    "th": "th/updates/2027-01-02.html"
+   }
+  },
+  {
    "id": "2027-01-01",
    "date": "2027-01-01",
    "title": {

@@ -1,0 +1,85 @@
+<!--
+summary: A large update: a New booking button and the website requests to answer on Today, a bill to print for the guest, QR dishes printing at once, charging to a room by its number, night shifts in the roster, a role for staff without the POS, and four new report tabs.
+-->
+<section data-area="front-desk">
+<h4>New</h4>
+<ul>
+  <li><b>New booking button.</b> For CASHIER and above, on Today, Bookings and the calendar. Choose the room type, the dates and, if you like, a room. <a href="{manual}#today">Today board</a>.</li>
+  <li><b>Web requests to answer.</b> For CASHIER and above. Requests from the website that nobody has answered are listed on Today, oldest first, with the time each is cancelled automatically. <a href="{manual}#today">Today board</a>.</li>
+  <li><b>Print bill.</b> For CASHIER and above. The folio on the booking page prints a bill for the guest: rooms, orders charged to the room, payments and the balance due. It is not a tax invoice. <a href="{manual}#folio">Folio and payments</a>.</li>
+  <li><b>Undo no-show.</b> For CASHIER and above, on the booking page until the departure date, when a guest marked as a no-show comes after all. <a href="{manual}#today">Today board</a>.</li>
+  <li><b>Take payment from the check-out dialog.</b> For CASHIER and above. When money is owed, <i>Take payment</i> leads straight to the folio. <a href="{manual}#today">Today board</a>.</li>
+  <li><b>Two people, one booking.</b> For CASHIER and above. If a colleague changed the dates or the room meanwhile, your change is not made and the screen says what the booking is now. <a href="{manual}#calendar">Booking calendar</a>.</li>
+  <li><b>Double guest cards.</b> A new card with the same email, phone or name as another one warns first (CASHIER and above). <i>Merge with another card</i> joins two cards of one guest (MANAGER and above, cannot be undone). <a href="{manual}#guests">Guests</a>.</li>
+  <li><b>Esc closes dialogs and side panels.</b> For everyone. If you have typed something, it asks <i>Close without saving?</i> first. <a href="{manual}#conventions">Conventions</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>Search finds a phone number typed with or without spaces and +66, and a name with its words in any order.</li>
+  <li>The occupancy in the night audit is the same as in the Manager report: blocked rooms are not counted as available.</li>
+  <li>A click beside the New booking form no longer closes it and loses what was typed.</li>
+</ul>
+</section>
+<section data-area="rooms">
+<h4>New</h4>
+<ul>
+  <li><b>Extend the block.</b> For MANAGER and ADMIN, on a maintenance task whose repair takes longer. When a block has run out, <i>Block this room</i> is there again. <a href="{manual}#maintenance">Maintenance</a>.</li>
+  <li><b>First photo of a room type.</b> For MANAGER and ADMIN. <i>Make this the first photo</i> chooses the one guests see first. <a href="{manual}#room-types">Room types</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>Two blocks of one room can no longer overlap, and a block wholly in the past is refused.</li>
+</ul>
+</section>
+<section data-area="restaurant">
+<h4>New</h4>
+<ul>
+  <li><b>Dishes ordered by QR print at once.</b> For WAITER and above. Nobody has to press Send for what the guest ordered; it is marked <i>Sent ✓</i>, and only a manager can void it. Your own items still wait for Send. <a href="{manual}#orders">Taking an order</a>.</li>
+  <li><b>Charge to room by number.</b> For CASHIER and above. Type the room number or the name; the list shows everyone in the house by room. The receipt shows the room number. <a href="{manual}#payment">Taking payment</a>.</li>
+  <li><b>Two waiters at one table.</b> For WAITER and above. If the table already has an order, the screen asks whether to open it or start a separate bill. <a href="{manual}#orders">Taking an order</a>.</li>
+  <li><b>Printer address.</b> For MANAGER and ADMIN. Only an address on the hotel network is accepted, and the test page prints a line of Thai to check the code page. <a href="{manual}#printing">Printers</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>Changing a quantity no longer moves the line in the order, and a long dish name is printed in full on the receipt and the pre-bill.</li>
+  <li>Orders, shifts and History show staff by name instead of email.</li>
+</ul>
+</section>
+<section data-area="spa">
+<h4>New</h4>
+<ul>
+  <li><b>Cancelling an appointment that has a bill.</b> For CASHIER and above. Cancel and No-show ask first and take the unpaid treatments off the order. A treatment already paid stays charged until it is refunded there. <a href="{manual}#spa-schedule">Appointments</a>.</li>
+  <li><b>Back to booked.</b> For MANAGER and ADMIN, the same day, when Complete, Cancel or No-show was pressed by mistake. Complete and No-show now open only when the appointment starts. <a href="{manual}#spa-schedule">Appointments</a>.</li>
+</ul>
+</section>
+<section data-area="staff">
+<h4>New</h4>
+<ul>
+  <li><b>Night shifts.</b> For MANAGER and ADMIN. A shift code can end the next day (22:00 to 06:00). A clock-out after midnight counts on the day the shift began, and <i>Correct a day</i> (ADMIN) accepts 22:00 and 06:00. <a href="{manual}#roster">Roster</a>.</li>
+  <li><b>Retire and Bring back a shift code.</b> For MANAGER and ADMIN. Days that have the code keep it; it is no longer offered. A new code with an existing name is refused instead of replacing the old one. <a href="{manual}#roster">Roster</a>.</li>
+  <li><b>Role Staff (no POS).</b> For ADMIN to give. For people who take no orders: they see their schedule and what their job functions open. <a href="{manual}#roles">Roles and job functions</a>.</li>
+  <li><b>Changing a user's email.</b> For ADMIN, in the user's Login row. The password stays. <a href="{manual}#users">Users</a>.</li>
+  <li><b>Sign out on all devices.</b> For everyone, under Sign out: use it when a phone was lost. <a href="{manual}#signin">Signing in</a>.</li>
+  <li><b>Issue all drafts.</b> For ADMIN and HR. Issues the month's payslips together, after naming the ones with zero net income. <a href="{manual}#payslips">Payslips</a>.</li>
+  <li><b>Telegram bot.</b> Reject asks for a reason, which the employee sees (HR, ADMIN). Done on a task asks once before closing it (engineers, managers). <a href="{manual}#bot">Staff bot</a>.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li><b>Re-importing a roster grid.</b> Only the cells edited in the file are written, so deleted shifts no longer come back (ADMIN). <a href="{manual}#roster">Roster</a>.</li>
+  <li>The bot no longer says a shift was missed while the fingerprint terminal is not working.</li>
+</ul>
+</section>
+<section data-area="reports">
+<h4>New</h4>
+<ul>
+  <li><b>Four new tabs: Forecast, Revenue statistic, Trial balance, Ledger.</b> For MANAGER and ADMIN. The revenue workbook for the bookkeeper is downloaded under Revenue statistic. <a href="{manual}#reports-tabs">Reports</a>.</li>
+  <li><b>No-shows are out of the room reports.</b> For MANAGER and ADMIN. A booking marked no-show is no longer an occupied night or room revenue, in past months too. A past stay that nobody marked is still counted, so mark no-shows in the night audit. <a href="{manual}#reports-tabs">Reports</a>.</li>
+</ul>
+</section>
+<section data-area="guest-site">
+<h4>New</h4>
+<ul>
+  <li><b>Room service and table QR.</b> For everyone who answers guests. The guest collects dishes, can add a note and presses <i>Send order</i>; nothing is ordered before that. Room service shows the guest's orders of this stay. <a href="{manual}#guest-side">The guest side</a>.</li>
+  <li><b>Guest account.</b> For CASHIER and above. It shows the booking number, the number of guests, what the status means and the hotel's phone; <i>Forgot password?</i> is on the guest sign-in page. <a href="{manual}#guest-side">The guest side</a>.</li>
+</ul>
+</section>
