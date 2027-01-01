@@ -371,7 +371,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ul>
   <li>A new reservation creates a booking with SiteMinder's total as the agreed price, after the same availability check as any booking. If there is no room, the import is refused and a person must resolve the overbooking.</li>
   <li>A changed reservation updates the dates or party through the normal paths; a cancelled one cancels the booking and releases the room. After a free upgrade (<i>Keep original rate</i>) or a move within the room type, SiteMinder's new total applies as before; once a move changed the price (<i>Apply new rate</i>, or a reprice) it is left as it is and the import says so. An arrival date past nights a guest in the house has stayed is not applied.</li>
-  <li>SiteMinder room type names are mapped to Sunset room types by a manager. An unknown name is refused, never guessed.</li>
+  <li>The import finds a room type by its name here. After renaming a room type, a manager adds its old name on <b>Rooms → Settings → SiteMinder names</b>; otherwise its reservations are refused, never guessed. Add it within three days and the refused ones come in by themselves (the import looks three days back). A room description the import program does not recognise at all is not sent: it is written in the log on the office PC.</li>
   <li>The channel on the booking is the one SiteMinder reports (Booking.com, Agoda, Expedia, Ctrip, Hotelbeds, Travel agent…) and SiteMinder's own booking date is kept as <b>Booked on</b>.</li>
   <li>Such bookings show <i>SiteMinder</i> and the reference under the guest's name. In History they appear with the actor <b>SITEMINDER</b>.</li>
 </ul>
