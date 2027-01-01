@@ -1,10 +1,32 @@
 <!--
-summary: Front desk: an administrator can cancel a wrong payment and record a refund, and cash for a booking needs an open cash shift.
+summary: Front desk: an administrator can cancel a wrong payment and record a refund, cash for a booking needs an open cash shift, and a manager can undo a check-in or check-out made by mistake.
 -->
 <section data-area="front-desk">
 <h4>New</h4>
 <ul>
   <li><b>Cancelling a payment and refunds.</b> For ADMIN only. On the booking page a payment recorded by mistake is cancelled with <i>Cancel payment</i> and a reason, and money given back to the guest is recorded with <i>Refund</i>. The balance, the cash shift and the ledger follow. <a href="{manual}#folio">Folio and payments</a>.</li>
   <li><b>Cash for a booking needs your open shift.</b> For CASHIER and above. Without an open cash shift, cash is not accepted on a booking, the same as in the restaurant. Card and other methods work as before. <a href="{manual}#shifts">Cash shifts</a>.</li>
+  <li><b>Undo check-in and Undo check-out.</b> For MANAGER and ADMIN, the same day only, on the booking page. The guest's dates and agreed prices come back as they were. <a href="{manual}#today">Today board</a>.</li>
+  <li><b>Email when a website booking is confirmed.</b> For CASHIER and above. Changing a request from the website to <i>Confirmed</i> now sends the guest an email with the dates, the room type and the total. Check the booking before you confirm: the email cannot be recalled. <a href="{manual}#bookings">Bookings list</a>.</li>
+  <li><b>Correcting a guest's name, email or phone.</b> For CASHIER and above, in the status form on the booking page. <a href="{manual}#booking-page">Booking page</a>.</li>
+  <li><b>Closing a shift without counting the cash needs a note.</b> For CASHIER and above, in the office and on the phone POS. <a href="{manual}#shifts">Cash shifts</a>.</li>
+  <li><b>Unsaved changes.</b> Leaving a form by a link asks first: bookings, payslips, menu, room types, new users, print layouts.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+  <li>A booking is found by the number the guest was given on the website (<i>#</i> and eight characters).</li>
+  <li>Signing in works whatever the letter case of the email: a phone that capitalises the first letter no longer gets in the way.</li>
+</ul>
+</section>
+<section data-area="staff">
+<h4>Fixed</h4>
+<ul>
+  <li><b>Dragging a shift in the roster.</b> Only the place where you let go counts, not the shifts you passed over, and a drop that changes nothing says why. <a href="{manual}#roster">Roster</a>.</li>
+</ul>
+</section>
+<section data-area="guest-site">
+<h4>Fixed</h4>
+<ul>
+  <li>The number of guests can be cleared and typed again on a phone, and the menu fits on a tablet.</li>
 </ul>
 </section>
