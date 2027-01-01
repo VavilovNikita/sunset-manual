@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>มีอะไรใหม่ - คู่มือระบบ Sunset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: hotel handbook. Sticky contents rail on the left (desktop), one reading column with full-width screenshots. Colours and faces are the Sunset Beach system's own (ink, coral, sea, sand; Fraunces + Work Sans). */
+:root {
+  --bg: #F7F2E6;
+  --paper: #FFFDF8;
+  --fg: #12282D;
+  --muted: #4E6267;
+  --line: #DCD3BE;
+  --accent: #C4521F;
+  --sea: #3F7468;
+  --amber: #8A5A00;
+  --note-bg: #EEF4F1;
+  --warn-bg: #FBEFE6;
+  --code-bg: #EFE8D6;
+  --shot-edge: #0F262B;
+  --display: "Fraunces", "Noto Serif Thai", Georgia, serif;
+  --body: "Work Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F262B; --paper: #153138; --fg: #F3ECDA; --muted: #A9B9B5; --line: #2A4A52;
+    --accent: #F07A47; --sea: #8FBFB2; --amber: #E8B44C; --note-bg: #183A3F; --warn-bg: #3A2A22; --code-bg: #1C3D45; --shot-edge: #2A4A52;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F262B; --paper: #153138; --fg: #F3ECDA; --muted: #A9B9B5; --line: #2A4A52;
+  --accent: #F07A47; --sea: #8FBFB2; --amber: #E8B44C; --note-bg: #183A3F; --warn-bg: #3A2A22; --code-bg: #1C3D45; --shot-edge: #2A4A52;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 60px; } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; font-size: 14px; padding-right: 8px; }
+@media (max-width: 900px) { nav.toc { position: static; max-height: none; } }
+nav.toc details > summary { cursor: pointer; font-weight: 600; list-style: none; padding: 6px 0; }
+nav.toc details > summary::-webkit-details-marker { display: none; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc ol ol { padding-left: 14px; margin: 2px 0 8px; }
+nav.toc a { color: var(--muted); text-decoration: none; display: block; padding: 3px 0; border-radius: 4px; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); }
+nav.toc p.whatsnew { margin: 0 0 10px; }
+nav.toc p.whatsnew a { display: inline-block; border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; color: var(--fg); font-weight: 600; }
+nav.toc p.whatsnew a:hover, nav.toc p.whatsnew a:focus-visible { border-color: var(--accent); color: var(--accent); }
+nav.toc .lang { display: flex; gap: 8px; margin-bottom: 16px; }
+nav.toc .lang a { display: inline-block; border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; color: var(--fg); }
+nav.toc .lang a[aria-current] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+main { min-width: 0; }
+header.cover { padding-bottom: 8px; }
+.eyebrow { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--sea); font-weight: 600; }
+h1 { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; margin: 64px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); text-wrap: balance; scroll-margin-top: 16px; }
+h2 .num { color: var(--accent); font-style: italic; margin-right: 10px; }
+h3 { font-family: var(--display); font-weight: 500; font-style: italic; font-size: 22px; margin: 36px 0 8px; scroll-margin-top: 16px; text-wrap: balance; }
+h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 22px 0 6px; }
+p, li { max-width: 72ch; }
+p { margin: 8px 0 12px; }
+ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+li { margin: 4px 0; }
+.lede { font-size: 18px; color: var(--muted); max-width: 64ch; }
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+b, strong { font-weight: 600; }
+.ui { font-family: var(--body); font-weight: 600; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; white-space: nowrap; }
+code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 18px 0 26px; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--shot-edge); border-radius: 8px; background: #0F262B; }
+figure.phone { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+figure.phone img { width: 280px; max-width: 100%; border-radius: 18px; }
+figure.phone figcaption { flex-basis: 100%; }
+figure.half img { max-width: 760px; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+figcaption b { color: var(--fg); }
+.box { border-radius: 8px; padding: 14px 18px; margin: 16px 0; max-width: 78ch; }
+.box p:first-child { margin-top: 0; } .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.rule { background: var(--note-bg); border-left: 3px solid var(--sea); }
+.warn { background: var(--warn-bg); border-left: 3px solid var(--accent); }
+.box .tag { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px; }
+.rule .tag { color: var(--sea); } .warn .tag { color: var(--accent); }
+.tbl { overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--code-bg); }
+tr:last-child td { border-bottom: 0; }
+td.c, th.c { text-align: center; }
+.yes { color: var(--sea); font-weight: 700; } .no { color: var(--muted); } .part { color: var(--amber); font-weight: 700; }
+.steps { counter-reset: s; list-style: none; padding-left: 0; }
+.steps > li { counter-increment: s; position: relative; padding-left: 36px; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+.chat { background: #17212B; color: #E9EEF2; border-radius: 14px; padding: 16px; max-width: 440px; font-size: 14px; display: grid; gap: 10px; }
+.chat .msg { background: #182533; border-radius: 12px 12px 12px 4px; padding: 10px 12px; white-space: pre-line; }
+.chat .me { background: #2B5278; border-radius: 12px 12px 4px 12px; justify-self: end; }
+.chat .kb { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.chat .kb span { background: #243443; border-radius: 6px; padding: 6px; text-align: center; font-size: 13px; }
+.chat .kb span.wide { grid-column: 1 / -1; }
+.chat-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.chat-cap { font-size: 13px; color: var(--muted); flex: 1 1 260px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.grid2 figure { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.top { font-size: 13px; }
+</style>
+
+<style>
+/* What's new pages: the release list, the "only in one language" mark and the previous/next links. */
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 24px; }
+ol.releases { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+a.rel { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--fg); text-decoration: none; }
+a.rel:hover, a.rel:focus-visible { border-color: var(--accent); }
+a.rel .date { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sea); font-weight: 600; }
+a.rel .rt { font-family: var(--display); font-size: 21px; font-weight: 500; }
+a.rel .rs { color: var(--muted); font-size: 15px; }
+.only { font-family: var(--body); font-size: 12px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin-left: 8px; color: var(--muted); white-space: nowrap; vertical-align: middle; }
+nav.toc p.back { margin: 0 0 14px; font-size: 14px; }
+nav.toc a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+nav.toc details > summary a { color: var(--fg); }
+article.update h4 { margin: 22px 0 6px; }
+.pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 36px 0 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pn a { flex: 1 1 260px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; background: var(--paper); font-size: 14px; }
+.pn a.next { text-align: right; }
+.pn a:hover, .pn a:focus-visible { border-color: var(--accent); }
+h2.month { margin: 28px 0 10px; font-size: 22px; }
+article.update h3.area { margin: 30px 0 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+article.update section h4 { margin: 14px 0 4px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--sea); }
+</style>
+
+<style>.wrap[lang="th"] h1, .wrap[lang="th"] h3, .wrap[lang="th"] .num, .wrap[lang="th"] i { font-style: normal; } .wrap[lang="th"] h3 { font-weight: 600; } body { margin: 0; } img { max-width: 100%; }</style>
+</head>
+<body>
+<div class="wrap" lang="th">
+<nav class="toc" aria-label="รุ่น">
+<div class="lang"><a href="../../en/updates/2027-01-02.html">English</a><a aria-current="page">ภาษาไทย</a></div>
+<p class="back"><a href="../index.html">&larr; กลับไปที่คู่มือ</a></p>
+<details open><summary><a href="index.html">มีอะไรใหม่</a></summary><ol><li><a href="2027-01-02.html" aria-current="page">2 มกราคม 2027</a></li><li><a href="2027-01-01.html">1 มกราคม 2027</a></li><li><a href="2026-12-27.html">27 ธันวาคม 2026</a></li><li><a href="2026-12-25.html">25 ธันวาคม 2026</a></li><li><a href="2026-12-21.html">21 ธันวาคม 2026</a></li><li><a href="2026-12-20.html">20 ธันวาคม 2026</a></li><li><a href="2026-12-19.html">19 ธันวาคม 2026</a></li><li><a href="2026-12-18.html">18 ธันวาคม 2026</a></li><li><a href="../../en/updates/2026-12-12.html">12 December 2026</a></li><li><a href="2026-12-04.html">4 ธันวาคม 2026</a></li><li><a href="2026-12-03.html">3 ธันวาคม 2026</a></li><li><a href="2026-12-01.html">1 ธันวาคม 2026</a></li><li><a href="2026-11-29.html">29 พฤศจิกายน 2026</a></li><li><a href="2026-11-28.html">28 พฤศจิกายน 2026</a></li><li><a href="2026-11-23-week.html">สัปดาห์ที่ 23 พฤศจิกายน 2026</a></li><li><a href="2026-11-16-week.html">สัปดาห์ที่ 16 พฤศจิกายน 2026</a></li></ol></details>
+</nav>
+<main>
+<article class="update"><h1>2 มกราคม 2027</h1>
+<section data-area="front-desk"><h3 class="area">ฝ่ายต้อนรับ</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>ปุ่ม New booking</b> สำหรับ CASHIER ขึ้นไป ใน Today, Bookings และปฏิทิน เลือกประเภทห้อง วันที่ และเลือกห้องได้ถ้าต้องการ <a href="../index.html#today">กระดาน Today</a></li>
+  <li><b>Web requests to answer</b> สำหรับ CASHIER ขึ้นไป คำขอจากเว็บไซต์ที่ยังไม่มีใครตอบแสดงใน Today เรียงจากเก่าสุด พร้อมเวลาที่จะถูกยกเลิกอัตโนมัติ <a href="../index.html#today">กระดาน Today</a></li>
+  <li><b>Print bill</b> สำหรับ CASHIER ขึ้นไป โฟลิโอในหน้าการจองพิมพ์บิลให้แขกได้: ห้อง ออร์เดอร์ที่ลงบัญชีห้อง การชำระ และยอดค้าง ไม่ใช่ใบกำกับภาษี <a href="../index.html#folio">โฟลิโอและการชำระเงิน</a></li>
+  <li><b>Undo no-show</b> สำหรับ CASHIER ขึ้นไป ในหน้าการจองจนถึงวันออก เมื่อแขกที่ทำเครื่องหมาย no-show มาถึงภายหลัง <a href="../index.html#today">กระดาน Today</a></li>
+  <li><b>Take payment ในหน้าต่างเช็คเอาท์</b> สำหรับ CASHIER ขึ้นไป เมื่อมียอดค้าง <i>Take payment</i> พาไปที่โฟลิโอทันที <a href="../index.html#today">กระดาน Today</a></li>
+  <li><b>สองคนแก้การจองเดียวกัน</b> สำหรับ CASHIER ขึ้นไป หากเพื่อนร่วมงานเปลี่ยนวันที่หรือห้องไปแล้ว การเปลี่ยนของคุณจะไม่ถูกบันทึก และหน้าจอบอกว่าการจองเป็นอย่างไรในตอนนี้ <a href="../index.html#calendar">ปฏิทินการจอง</a></li>
+  <li><b>บัตรแขกซ้ำ</b> บัตรใหม่ที่มีอีเมล โทรศัพท์ หรือชื่อเหมือนบัตรอื่นจะเตือนก่อน (CASHIER ขึ้นไป) ส่วน <i>Merge with another card</i> รวมสองบัตรของแขกคนเดียวกัน (MANAGER ขึ้นไป ยกเลิกภายหลังไม่ได้) <a href="../index.html#guests">แขก</a></li>
+  <li><b>ปุ่ม Esc ปิดหน้าต่างและแผงด้านข้าง</b> สำหรับทุกคน หากพิมพ์อะไรไว้ ระบบจะถามก่อนว่า <i>Close without saving?</i> <a href="../index.html#conventions">หลักการที่ใช้ทุกหน้าจอ</a></li>
+</ul>
+<h4>แก้ไขแล้ว</h4>
+<ul>
+  <li>การค้นหาพบเบอร์โทรศัพท์ไม่ว่าจะพิมพ์มีช่องว่างหรือ +66 หรือไม่ และพบชื่อไม่ว่าจะเรียงคำอย่างไร</li>
+  <li>อัตราการเข้าพักในการตรวจสอบปิดวันตรงกับ Manager report: ห้องที่ถูกปิดไม่นับเป็นห้องที่ขายได้</li>
+  <li>การคลิกข้างแบบฟอร์มการจองใหม่ไม่ปิดแบบฟอร์มและไม่ทำให้สิ่งที่พิมพ์หายไปอีก</li>
+</ul>
+</section>
+<section data-area="rooms"><h3 class="area">ห้องพัก</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>Extend the block</b> สำหรับ MANAGER และ ADMIN ในงานซ่อมที่ใช้เวลานานกว่าที่คิด เมื่อการปิดห้องหมดเวลาแล้ว ปุ่ม <i>Block this room</i> จะกลับมา <a href="../index.html#maintenance">งานซ่อมบำรุง</a></li>
+  <li><b>รูปแรกของประเภทห้อง</b> สำหรับ MANAGER และ ADMIN <i>Make this the first photo</i> เลือกรูปที่แขกเห็นก่อน <a href="../index.html#room-types">ประเภทห้อง</a></li>
+</ul>
+<h4>แก้ไขแล้ว</h4>
+<ul>
+  <li>การปิดห้องเดียวกันสองรายการทับซ้อนกันไม่ได้อีก และปิดย้อนหลังทั้งช่วงไม่ได้</li>
+</ul>
+</section>
+<section data-area="restaurant"><h3 class="area">ร้านอาหาร</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>อาหารที่สั่งผ่าน QR พิมพ์ทันที</b> สำหรับ WAITER ขึ้นไป ไม่ต้องมีใครกดส่งสิ่งที่แขกสั่ง รายการมีเครื่องหมาย <i>Sent ✓</i> และมีเพียงผู้จัดการที่ยกเลิกได้ รายการที่คุณเพิ่มเองยังต้องกดส่ง <a href="../index.html#orders">การรับออร์เดอร์</a></li>
+  <li><b>ลงบัญชีห้องด้วยเลขห้อง</b> สำหรับ CASHIER ขึ้นไป พิมพ์เลขห้องหรือชื่อ รายการแสดงแขกทุกคนที่พักอยู่เรียงตามห้อง ใบเสร็จแสดงเลขห้อง <a href="../index.html#payment">การรับชำระเงิน</a></li>
+  <li><b>พนักงานสองคนที่โต๊ะเดียว</b> สำหรับ WAITER ขึ้นไป หากโต๊ะมีออร์เดอร์อยู่แล้ว หน้าจอจะถามว่าจะเปิดออร์เดอร์นั้นหรือแยกบิล <a href="../index.html#orders">การรับออร์เดอร์</a></li>
+  <li><b>ที่อยู่ของเครื่องพิมพ์</b> สำหรับ MANAGER และ ADMIN รับเฉพาะที่อยู่ในเครือข่ายโรงแรม และหน้าทดสอบพิมพ์ข้อความภาษาไทยหนึ่งบรรทัดเพื่อตรวจโค้ดเพจ <a href="../index.html#printing">เครื่องพิมพ์</a></li>
+</ul>
+<h4>แก้ไขแล้ว</h4>
+<ul>
+  <li>การเปลี่ยนจำนวนไม่ทำให้รายการย้ายที่ในออร์เดอร์ และชื่ออาหารยาวพิมพ์ครบในใบเสร็จและใบแจ้งยอดล่วงหน้า</li>
+  <li>ออร์เดอร์ กะ และ History แสดงชื่อพนักงานแทนอีเมล</li>
+</ul>
+</section>
+<section data-area="spa"><h3 class="area">สปา</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>การยกเลิกนัดหมายที่มีบิลแล้ว</b> สำหรับ CASHIER ขึ้นไป Cancel และ No-show จะถามก่อน และนำทรีตเมนต์ที่ยังไม่ชำระออกจากออร์เดอร์ ทรีตเมนต์ที่ชำระแล้วยังคงอยู่จนกว่าจะคืนเงินที่ออร์เดอร์นั้น <a href="../index.html#spa-schedule">การนัดหมาย</a></li>
+  <li><b>Back to booked</b> สำหรับ MANAGER และ ADMIN ภายในวันเดียวกัน เมื่อกด Complete, Cancel หรือ No-show ผิด ตอนนี้ Complete และ No-show กดได้เมื่อถึงเวลาเริ่มนัดหมายเท่านั้น <a href="../index.html#spa-schedule">การนัดหมาย</a></li>
+</ul>
+</section>
+<section data-area="staff"><h3 class="area">พนักงาน</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>กะกลางคืน</b> สำหรับ MANAGER และ ADMIN รหัสกะสิ้นสุดในวันถัดไปได้ (22:00 ถึง 06:00) การสแกนออกหลังเที่ยงคืนนับเป็นของวันที่เริ่มกะ และ <i>Correct a day</i> (ADMIN) รับเวลา 22:00 และ 06:00 <a href="../index.html#roster">ตารางงาน</a></li>
+  <li><b>Retire และ Bring back รหัสกะ</b> สำหรับ MANAGER และ ADMIN วันที่มีรหัสนั้นอยู่แล้วยังคงเดิม แต่จะไม่มีให้เลือกอีก รหัสใหม่ที่ชื่อซ้ำจะถูกปฏิเสธแทนการเขียนทับรหัสเดิม <a href="../index.html#roster">ตารางงาน</a></li>
+  <li><b>บทบาท Staff (no POS)</b> ADMIN เป็นผู้กำหนด สำหรับคนที่ไม่ได้รับออร์เดอร์: เห็นตารางงานของตนและสิ่งที่หน้าที่งานเปิดให้ <a href="../index.html#roles">บทบาทและหน้าที่งาน</a></li>
+  <li><b>เปลี่ยนอีเมลของผู้ใช้</b> สำหรับ ADMIN ในแถว Login ของผู้ใช้ รหัสผ่านคงเดิม <a href="../index.html#users">ผู้ใช้</a></li>
+  <li><b>Sign out on all devices</b> สำหรับทุกคน อยู่ใต้ Sign out ใช้เมื่อโทรศัพท์หาย <a href="../index.html#signin">การเข้าสู่ระบบ</a></li>
+  <li><b>Issue all drafts</b> สำหรับ ADMIN และ HR ออกสลิปของเดือนพร้อมกัน โดยบอกชื่อสลิปที่ยอดสุทธิเป็นศูนย์ก่อน <a href="../index.html#payslips">สลิปเงินเดือน</a></li>
+  <li><b>บอท Telegram</b> การไม่อนุมัติจะถามเหตุผล ซึ่งพนักงานจะเห็น (HR, ADMIN) และการกดเสร็จแล้วในงานซ่อมจะถามหนึ่งครั้งก่อนปิดงาน (ช่าง ผู้จัดการ) <a href="../index.html#bot">บอทพนักงาน</a></li>
+</ul>
+<h4>แก้ไขแล้ว</h4>
+<ul>
+  <li><b>การนำเข้าไฟล์ตารางกลับเข้ามา</b> บันทึกเฉพาะช่องที่แก้ไขในไฟล์ กะที่ลบไปแล้วจึงไม่กลับมาอีก (ADMIN) <a href="../index.html#roster">ตารางงาน</a></li>
+  <li>บอทไม่บอกว่าขาดงานอีกขณะที่เครื่องสแกนนิ้วไม่ทำงาน</li>
+</ul>
+</section>
+<section data-area="reports"><h3 class="area">รายงาน</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>แท็บใหม่สี่แท็บ: Forecast, Revenue statistic, Trial balance, Ledger</b> สำหรับ MANAGER และ ADMIN ไฟล์รายได้สำหรับฝ่ายบัญชีดาวน์โหลดได้ใต้ Revenue statistic <a href="../index.html#reports-tabs">รายงาน</a></li>
+  <li><b>No-show ไม่อยู่ในรายงานห้องพักแล้ว</b> สำหรับ MANAGER และ ADMIN การจองที่ทำเครื่องหมาย no-show ไม่นับเป็นคืนที่มีแขกหรือรายได้ค่าห้องอีก รวมถึงเดือนที่ผ่านมา การเข้าพักที่ผ่านไปแล้วและไม่มีใครทำเครื่องหมายยังถูกนับอยู่ จึงควรทำเครื่องหมาย no-show ในการตรวจสอบปิดวัน <a href="../index.html#reports-tabs">รายงาน</a></li>
+</ul>
+</section>
+<section data-area="guest-site"><h3 class="area">แขก</h3>
+<h4>ใหม่</h4>
+<ul>
+  <li><b>รูมเซอร์วิสและ QR ที่โต๊ะ</b> สำหรับทุกคนที่ตอบคำถามแขก แขกเลือกอาหาร ใส่หมายเหตุได้ แล้วกด <i>Send order</i> ก่อนหน้านั้นยังไม่มีการสั่ง รูมเซอร์วิสแสดงออร์เดอร์ของการเข้าพักนี้ <a href="../index.html#guest-side">ฝั่งแขก</a></li>
+  <li><b>บัญชีแขก</b> สำหรับ CASHIER ขึ้นไป แสดงหมายเลขการจอง จำนวนผู้เข้าพัก ความหมายของสถานะ และโทรศัพท์ของโรงแรม มี <i>Forgot password?</i> ในหน้าเข้าสู่ระบบของแขก <a href="../index.html#guest-side">ฝั่งแขก</a></li>
+</ul>
+</section>
+
+<p><i>ภาษาไทยรอเจ้าของภาษาตรวจ</i></p>
+</article><div class="pn"><a class="prev" href="2027-01-01.html">&larr; รุ่นก่อนหน้า: 1 มกราคม 2027</a></div><p class="top"><a href="../index.html">&larr; กลับไปที่คู่มือ</a> &middot; <a href="index.html">มีอะไรใหม่</a></p>
+</main>
+</div>
+</body>
+</html>
