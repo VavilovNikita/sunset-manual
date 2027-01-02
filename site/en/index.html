@@ -170,14 +170,14 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><td><b>WAITER</b></td><td>Waiter, bartender</td><td>Take orders, send them to the kitchen, print pre-bills, report a room problem.</td></tr>
 <tr><td><b>CASHIER</b></td><td>Front desk, cashier</td><td>Bookings, check-in and check-out, folio payments, closing orders, cash shift, spa and gym bookings, housekeeping, night audit.</td></tr>
 <tr><td><b>MANAGER</b></td><td>Duty manager, F&amp;B manager</td><td>Menu, tables, printers, prices and room blocks, voids, the roster grid and shift codes, reports, audit history, lighting, a negotiated price on a new booking, back-dated bookings.</td></tr>
-<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Cancelling a folio payment and refunds, attendance, pay rates, sick leave and certificates, shift requests, fingerprint terminals, the notification log, users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
+<tr><td><b>ADMIN</b></td><td>Owner, IT</td><td>Cancelling a folio payment and refunds, attendance, payslips, sick leave and certificates, shift requests, fingerprint terminals, the notification log, users and passwords, settings pages (guest emails, print layouts, notifications, gym and lighting devices), schedule import.</td></tr>
 </table></div>
 <p>A <b>job function</b> is a second, separate label. A person can hold none, one or several, whatever their role. A function never moves someone up the role ladder.</p>
 <ul>
   <li><b>ENGINEER</b> opens <a href="#maintenance">Maintenance</a>, reports problems, starts and closes tasks (a manager can too).</li>
   <li><b>HOUSEKEEPER</b> opens <a href="#housekeeping">Housekeeping</a> and marks rooms clean or dirty, whatever their role, and can be named as responsible for a room block.</li>
   <li><b>THERAPIST</b> can be booked for spa treatments and reads the spa schedule, whatever their role.</li>
-  <li><b>HR</b> (one active person at most) is the HR director: decides shift requests, reads the roster, attendance, patterns, coverage and pay rates, records <a href="#sick-leave">sick leave</a> and keeps medical certificates.</li>
+  <li><b>HR</b> (one active person at most) is the HR director: decides shift requests, reads the roster, attendance, patterns and coverage, records <a href="#sick-leave">sick leave</a> and keeps medical certificates.</li>
 </ul>
 <div class="box rule"><span class="tag">Rule</span><p>The system hides what a role cannot do, and the server refuses it as well. A link that is not in your menu is not a missing feature. Opening such a page directly shows <span class="ui">Not available for your role</span>.</p></div>
 
@@ -192,6 +192,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ul>
   <li>Five wrong passwords for the same email from the same place lock sign-in for 15 minutes. So do 30 wrong passwords from one place, or 30 for one email from different places; a place you have signed in from in the last 30 days is not affected by these two. A successful sign-in never counts. The message is the same whether the account exists or not.</li>
   <li>A session lasts 7 days. Changing a password, an administrator resetting it, a role change or disabling the account signs that person out everywhere at once.</li>
+  <li><span class="ui">My account</span> (under your email in the menu) is where you change your own password.</li>
   <li><span class="ui">Sign out on all devices</span> (under <i>Sign out</i> in the menu, and at the top of the phone POS) signs you out on every phone and computer, this one included. Use it when a device was lost or you forgot to sign out somewhere. Plain <i>Sign out</i> ends this browser only.</li>
   <li>If your sign-in ends while you are working, the screen says <i>Your sign-in has ended. Sign in again in another tab, then come back here and repeat this.</i> What you typed stays.</li>
   <li>The floor POS signs out after 30 minutes without a touch, and <span class="ui">Not you? Switch</span> signs out on demand, because the phone changes hands.</li>
@@ -286,7 +287,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 
 <h3 id="booking-page">Booking page</h3>
 <p>Open a booking from the list, the calendar or Today. The page holds everything about the stay.</p>
-<figure><img src="../img/a-booking-anna.jpg" width="1280" height="2090" alt="Booking page with folio and history" loading="lazy"><figcaption><b>Booking page.</b> Left: guest and stay details, linked guest card. Right: stay actions, dates and room, rooms and relocation, status. Below: folio, room charges from the POS, and the history of everything done to this booking.</figcaption></figure>
+<figure><img src="../img/a-booking-page.jpg" width="1280" height="1700" alt="Booking page with folio and history" loading="lazy"><figcaption><b>Booking page.</b> Under the guest's name: the room, the dates and the party. Left: stay total, linked guest card, notes and the form with guest details and status. Right: check-in and check-out, dates and room, rooms and relocation, and the folio (on a phone this column comes first). Below: room charges from the POS and the history of everything done to this booking.</figcaption></figure>
 <ul>
   <li><b>Dates &amp; room → Change:</b> new dates or another room. <span class="ui">Preview change</span> shows the server's new total before you confirm. A guest who never arrived and whose departure date has passed can be checked in only after the dates are changed (see <a href="#today">Check in</a>). Changing today's room of a guest who is in the house, here or in any other way, marks the room they left dirty (unless somebody who should already have left it is still there), and the history says so. The <i>Room unit</i> field is there for a CASHIER too (in a relocated stay it changes today's part), and when an extension runs into a taken room and a cashier cannot relocate because no night from today on is left, the message sends them to it. Nights a guest has already slept stay in the room they slept in, whether the room is changed in that field, by a swap or together with the dates: with nights still to come the new room starts today, a finished part of the stay cannot be changed here (a manager uses <span class="ui">Relocate</span> from that date), and a guest past check-out can only be given a room that is free tonight. If an extension runs into nights other bookings hold in the room, the preview names them all and, while the room type has space, lists what can be done: <span class="ui">Rearrange and extend</span> moves the guests not yet arrived to free rooms (or leaves one without a room for now) and extends in one step; a guest who has already arrived is only linked. The arrival date of a guest who is in the house cannot be moved past the day they came (<i>These nights have been stayed and stay on the booking. To shorten the stay, change the departure or check out early.</i>). A guest due out today or past check-out can only be moved or swapped into a room nobody else had on the nights they have slept; the message says whether to check out or to extend the stay first.</li>
   <li><b>Prices are frozen per night.</b> The price agreed for a night stays. Extending a stay prices only the new nights at today's rates; earlier nights keep their price. <span class="ui">Reprice to current rates</span> is a separate, explicit action, and only for nights from today on.</li>
@@ -342,7 +343,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p>On a booking, <span class="ui">Change</span> next to <i>Linked to</i> attaches a different card and <span class="ui">Unlink</span> removes it. Bookings imported from SiteMinder always get a new card with the name only; the system never matches guests by name, because a wrong match would show the stay in a stranger's account.</p>
 
 <h3 id="property-map">Property map</h3>
-<p><b>Front desk → Property map</b> places every room on the hotel's plan and colours it by what is true right now: vacant and ready, guest in the house, blocked, out of service. Small dots add <i>owes money</i>, <i>not cleaned</i> and <i>arriving or leaving today</i>. A coral ring means action is needed (an overdue guest, a booked room that is blocked). A room shows the guest who is in it today; a move planned for a later night does not change that yet. When an arrival today is waiting for an occupied room, the room's dot and panel say so. An arrival with no room for tonight is on no room's tile: it is listed above the plan under <i>Arriving today without a room</i>, with the room list to assign one.</p>
+<p><b>Front desk → Property map</b> places every room on the hotel's plan and colours it by what is true right now: vacant and ready, guest in the house, blocked, out of service. A dark room with a dashed amber outline is <i>Held by a booking, guest not here</i>: nobody is in it, but a booking has it tonight (the guest was due earlier and has not come, was marked no-show, or left early without the stay being shortened). It cannot be sold until that booking is cancelled or its dates are changed; the room's panel says who and links to the booking. Small dots add <i>owes money</i>, <i>not cleaned</i> and <i>arriving or leaving today</i>. A coral ring means action is needed (an overdue guest, a booked room that is blocked). A room shows the guest who is in it today; a move planned for a later night does not change that yet. When an arrival today is waiting for an occupied room, the room's dot and panel say so. An arrival with no room for tonight is on no room's tile: it is listed above the plan under <i>Arriving today without a room</i>, with the room list to assign one.</p>
 <figure><img src="../img/a-property-map.jpg" width="1280" height="861" alt="Property map" loading="lazy"><figcaption>Double-click a room (tap on a touchscreen) for its panel: guest, balance, check-in or check-out. Managers drag rooms onto the plan and upload a new plan image.</figcaption></figure>
 
 <h3 id="in-house">In house</h3>
@@ -354,7 +355,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ul>
   <li><b>Missed arrivals</b>: still expected on or before this date. Check them in or mark no-show. When you review an earlier date, a stay that has ended since shows why it can no longer be checked in, with a link to its dates.</li>
   <li><b>Not arrived — mark no-show or cancel</b>: dates are over and the guest never came. They cannot be checked in as they are: mark no-show or cancel, or, if the guest is still coming, change the dates first.</li>
-  <li><b>Missed departures</b>: still checked in on or after their departure date. <i>Overstaying · N nights (incl. tonight) charged</i> counts the nights past check-out; each is charged to the booking at the room type's price for that date and is in its balance. Check out, or extend the stay: the nights it covers become ordinary nights of the booking, priced by the extension.</li>
+  <li><b>Missed departures</b>: still checked in on or after their departure date. <i>Overstaying · N nights (incl. tonight) charged</i> counts the nights past check-out; each is charged to the booking at the room type's price for that date and is in its balance. Press <span class="ui">Check out</span> on the row, or extend the stay: the nights it covers become ordinary nights of the booking, priced by the extension.</li>
   <li><b>Unpaid balances</b>: finished stays that still owe money.</li>
   <li><b>Open orders of guests not in the house</b>: room-service or spa orders nobody closed before the guest left. Shown only when there are some. Open the order to take the payment, or ask a manager to cancel it.</li>
 </ul>
@@ -370,7 +371,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <ul>
   <li>A new reservation creates a booking with SiteMinder's total as the agreed price, after the same availability check as any booking. If there is no room, the import is refused and a person must resolve the overbooking.</li>
   <li>A changed reservation updates the dates or party through the normal paths; a cancelled one cancels the booking and releases the room. After a free upgrade (<i>Keep original rate</i>) or a move within the room type, SiteMinder's new total applies as before; once a move changed the price (<i>Apply new rate</i>, or a reprice) it is left as it is and the import says so. An arrival date past nights a guest in the house has stayed is not applied.</li>
-  <li>SiteMinder room type names are mapped to Sunset room types by a manager. An unknown name is refused, never guessed.</li>
+  <li>The import finds a room type by its name here. After renaming a room type, a manager adds its old name on <b>Rooms → Settings → SiteMinder names</b>; otherwise its reservations are refused, never guessed. Add it within three days and the refused ones come in by themselves (the import looks three days back). A room description the import program does not recognise at all is not sent: it is written in the log on the office PC.</li>
   <li>The channel on the booking is the one SiteMinder reports (Booking.com, Agoda, Expedia, Ctrip, Hotelbeds, Travel agent…) and SiteMinder's own booking date is kept as <b>Booked on</b>.</li>
   <li>Such bookings show <i>SiteMinder</i> and the reference under the guest's name. In History they appear with the actor <b>SITEMINDER</b>.</li>
 </ul>
@@ -385,7 +386,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h3 id="maintenance">Maintenance</h3>
 <p><b>Rooms → Maintenance</b> is open to everyone except the role <i>Staff (no POS)</i> without the ENGINEER function: whoever notices a problem reports it. Press <span class="ui">+ Report a problem</span>, choose the room, describe the problem and add photos.</p>
 <div class="grid2">
-<figure><img src="../img/a-maintenance.jpg" width="1280" height="800" alt="Room tasks list" loading="lazy"><figcaption>Tasks: <i>Open</i>, <i>In progress</i>, <i>Done</i>. A coral dot means the room is blocked today.</figcaption></figure>
+<figure><img src="../img/a-maintenance.jpg" width="1280" height="800" alt="Maintenance tasks" loading="lazy"><figcaption>Tasks: <i>Open</i>, <i>In progress</i>, <i>Done</i>. A coral dot means the room is blocked today.</figcaption></figure>
 <figure><img src="../img/i-maintenance-task.jpg" width="1280" height="800" alt="Task opened with Start and Mark done" loading="lazy"><figcaption>An engineer (or a manager) presses <span class="ui">Start</span> and <span class="ui">Mark done</span>.</figcaption></figure>
 </div>
 <ul>
@@ -402,7 +403,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <figure><img src="../img/a-rates.jpg" width="1280" height="814" alt="Rates tab" loading="lazy"><figcaption><b>Rates tab.</b> Each cell shows the night's price and how many rooms of that type are still free. A coral price was set by hand; otherwise it is the room type's base price.</figcaption></figure>
 <ul>
   <li>A manager clicks a price, types a new one and presses Enter (Esc cancels).</li>
-  <li><b>Set a price range</b>: room type, from, to, price per night, <span class="ui">Apply to range</span>. Up to 366 days at once.</li>
+  <li><b>Set a price range</b>: room type, from, to, <i>Nights of the week</i>, price per night, <span class="ui">Apply to range</span>. Up to 366 days at once. For a weekend price leave only Fri and Sat ticked: the other nights keep the price they have.</li>
   <li>New prices apply to new bookings and new nights only. Nights already agreed on existing bookings keep their price.</li>
 </ul>
 <figure><img src="../img/i-availability.jpg" width="1280" height="800" alt="Availability tab with a day selected" loading="lazy"><figcaption><b>Availability tab.</b> Each cell is free/total rooms. Click a day to see each room: booked (with a link), blocked or free. <span class="ui">Manage</span> opens one room's blocks: add a block with dates and a reason, or remove one.</figcaption></figure>
@@ -473,8 +474,8 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h3 id="shifts">Cash shifts</h3>
 <p>A <b>shift</b> in the POS means one cashier's session at the till, from opening the drawer to counting it. (Work schedules are called <i>roster</i>, and clock-ins <i>attendance</i>.)</p>
 <ol class="steps">
-  <li><b>Restaurant → Shifts</b>: type the <b>Opening cash float</b> and press <span class="ui">Open shift</span>.</li>
-  <li>During the shift the cards show Cash, Card, Room charge and the number of payments.</li>
+  <li><b>Restaurant → Shifts</b> (on the phone: the line above the tables, <i>You have no open shift</i> or <i>Your shift is open</i>): type the <b>Opening cash float</b> and press <span class="ui">Open shift</span>.</li>
+  <li>During the shift the screen shows two lists: the orders (cash, card, charged to rooms, number of payments) and the drawer (<i>Cash for bookings</i> is the money guests paid for their stay).</li>
   <li>To close, count the drawer and type <b>Counted cash</b>. The screen compares it with <b>Expected cash</b> (float + cash sales + cash folio payments) and shows the <b>Discrepancy</b>.</li>
   <li>If the drawer does not match, or you close without counting it, <b>Notes</b> are required: write why. Then press <span class="ui">Close shift</span> (on the phone: <span class="ui">Review &amp; close</span>, then <span class="ui">Confirm close</span>). A Z-report prints.</li>
 </ol>
@@ -483,7 +484,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p><b>Closing someone else's shift</b> (MANAGER and above): on <b>Shift history</b> press <span class="ui">Close</span> on the open shift, count the drawer and write a note if it does not match. You are recorded as the one who closed it. That cashier's own open orders still have to be closed or cancelled first.</p>
 <div class="grid2">
 <figure><img src="../img/a-shift-report.jpg" width="1280" height="800" alt="Shift report" loading="lazy"><figcaption><b>Shift report</b>: totals, <span class="ui">Export CSV</span> and the orders of the shift (MANAGER+). A cashier sees only their own shifts.</figcaption></figure>
-<figure><img src="../img/a-shift-history.jpg" width="1280" height="800" alt="Shift history" loading="lazy"><figcaption><b>Shift history</b> (MANAGER+): every shift with expected, counted and discrepancy.</figcaption></figure>
+<figure><img src="../img/a-shift-history.jpg" width="1280" height="800" alt="Shift history" loading="lazy"><figcaption><b>Shift history</b> (MANAGER+): every shift with the cash taken for orders, the cash for bookings, expected, counted and discrepancy.</figcaption></figure>
 </div>
 <figure><img src="../img/a-order-history.jpg" width="1280" height="800" alt="Order history" loading="lazy"><figcaption><b>Order history</b> (MANAGER+): orders by period, status, table and staff member.</figcaption></figure>
 
@@ -501,7 +502,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <figure><img src="../img/a-print-layouts.jpg" width="1280" height="1759" alt="Print layouts editor" loading="lazy"><figcaption><b>Print layouts</b> (ADMIN): paper width (58/80 mm), font A or B, sizes, title, header and footer, which lines print, and the logo for the guest receipt and pre-bill. The preview on the right is produced by the same code that prints, so it shows exactly what wraps or gets cut. Test prints end with "sample, not a real order".</figcaption></figure>
 
 <h3 id="menu">Menu</h3>
-<p><b>Restaurant → Menu</b>: everyone can read it, a manager edits it. Each item has a name, category (how it is grouped on screen), department (which printer gets the ticket: Kitchen or Bar), price and an <i>Available</i> switch. Spa treatments are kept separately under <a href="#spa">Spa → Treatments</a>.</p>
+<p><b>Restaurant → Menu</b>: everyone can read it, a manager edits it. Each item has a name, category (how it is grouped on screen), department (which printer gets the ticket: Kitchen or Bar), and a price. The button beside an item says <span class="ui">Available</span> or <span class="ui">Sold out</span>: press it to take a dish off sale for now and again to bring it back. <span class="ui">Arrange categories</span> sets the order of the categories, the same for the order screen, this page and the guests' menu. Spa treatments are kept separately under <a href="#spa">Spa → Treatments</a>.</p>
 <figure><img src="../img/a-menu.jpg" width="1280" height="800" alt="Menu" loading="lazy"><figcaption>Categories as tabs, with a small photo at the left of each item; an unavailable item disappears from ordering. Guests ordering by QR code or room service see only what the public menu lists.</figcaption></figure>
 <p><b>Photo</b> (MANAGER+): open an item with <span class="ui">Edit</span>; the <i>Photo</i> block is under the form. An item has one photo.</p>
 <ul>
@@ -568,7 +569,7 @@ main mark.hit { outline: 2px solid var(--accent); }
 <h2 id="staff"><span class="num">7</span>Staff</h2>
 
 <h3 id="my-schedule">My schedule</h3>
-<p>Every employee sees their own month under <b>Staff → My schedule</b>: the shift code and times for each day.</p>
+<p>Every employee sees their own month under <b>Staff → My schedule</b>: the shift code and times for each day. A day without a shift is a <i>Day off</i>.</p>
 <figure class="half"><img src="../img/r-waiter-schedule.jpg" width="1280" height="800" alt="My schedule" loading="lazy"><figcaption>A waiter's month with code 9 (09:00–18:00) and weekly days off.</figcaption></figure>
 
 <h3 id="roster">Roster</h3>
@@ -578,11 +579,10 @@ main mark.hit { outline: 2px solid var(--accent); }
 <tr><th>Tab</th><th>What it does</th></tr>
 <tr><td><b>Grid</b></td><td>Employees by department, days across. Click an empty day to assign a shift, drag a shift to another day of the same person, to another person on the same day, or onto another shift to swap. Only the place where you let go counts, and a drop that changes nothing says why; <b>double-click</b> a shift (tap it on a touch screen) to lock, unlock or remove it. <i>Lock</i> protects a shift from changes. A coral coverage figure means the department is below its minimum that day (a warning only; shown to administrators and the HR director). <span class="ui">Copy previous month</span> (by weekday; sick days are never copied; it says <i>Nothing to copy: …</i> when there is nothing to copy), <span class="ui">Generate from patterns</span>, <span class="ui">Export actuals (Excel)</span> (ADMIN, HR), <span class="ui">Export grid (Excel)</span> (ADMIN).</td></tr>
 <tr><td><b>Shift codes</b></td><td>Codes per department with times (one or two intervals), whether they count as worked and are paid, and a colour. Changing times creates a new version from a date, so the past keeps its old times. A shift may end the next day (22:00 to 06:00): the form says <i>ends the next day</i>. A code that already exists is refused: change it with <span class="ui">Edit</span>. <span class="ui">Retire</span> takes a code out of use: days that have it keep it, but it is no longer offered; <span class="ui">Bring back</span> under <i>Retired</i> returns it. A code that is somebody's default in Patterns cannot be retired, and only ADMIN retires a sick-leave code. An absence code also has <span class="ui">Needs medical certificate</span> (on for MC; only ADMIN sees and changes it).</td></tr>
-<tr><td><b>Patterns</b></td><td>Working days per week and the weekly day off, used by <i>Generate from patterns</i>. ADMIN changes, HR reads. A sick-leave code (MC) can't be a default code, and generating never creates sick days: if an older pattern has one, those days stay empty and the screen says how many.</td></tr>
+<tr><td><b>Patterns</b></td><td>The usual shift code and the weekly day off of each employee, used by <i>Generate from patterns</i>. ADMIN changes, HR reads. A sick-leave code (MC) can't be a default code, and generating never creates sick days: if an older pattern has one, those days stay empty and the screen says how many.</td></tr>
 <tr><td><b>Coverage</b></td><td>Minimum number of people working per department. ADMIN changes, HR reads.</td></tr>
-<tr><td><b>Today</b></td><td>Live board: on shift, late, missed, finished, from today's roster and fingerprint scans. After midnight last night's shift stays on it, marked <i>Night shift of …</i>, until it ends. ADMIN, HR.</td></tr>
+<tr><td><b>Today</b></td><td>Live board: on shift, late, missed, finished, from today's roster and fingerprint scans. After midnight last night's shift stays on it, marked <i>Night shift of …</i>, until it ends. When no fingerprint terminal is answering, a line above the board says so and nobody is called late or missed. ADMIN, HR.</td></tr>
 <tr><td><b>Attendance</b></td><td>Month of hours per person from the scans, employees by department as on the Grid; the month is changed with <span class="ui">Prev</span> / <span class="ui">Next</span>. Someone who has since left stays listed, greyed out and marked <i>(deactivated)</i>, in a month where they have a shift or a scan. ADMIN, HR. Click a day to correct it (ADMIN only; the HR director reads). <span class="ui">Export actuals (Excel)</span> (ADMIN, HR) downloads the month: planned and actual days and hours per person, arrivals and departures, late and anomalies.</td></tr>
-<tr><td><b>Pay rates</b></td><td>Daily rate per employee, effective from a date. ADMIN adds, HR reads.</td></tr>
 </table></div>
 <figure><img src="../img/a-roster.jpg" width="1280" height="1182" alt="Roster grid" loading="lazy"><figcaption>Roster grid. The hourglass on a shift marks a waiting shift request.</figcaption></figure>
 <p>The grid scrolls inside its own frame: the row of dates stays at the top, and the employee column on the left, while you scroll down or sideways. The same applies to the monthly table on the Attendance tab. Printing is unchanged.</p>
@@ -651,7 +651,7 @@ main mark.hit { outline: 2px solid var(--accent); }
   <li>Only administrators and the HR director see <b>Shift requests</b>; an administrator who is not one of today's deciders sees the list without buttons. The HR director without a manager role sees the roster read only, apart from <a href="#sick-leave">sick leave</a>.</li>
   <li>The HR director's leave is set here (<span class="ui">Save leave</span>) or in the bot.</li>
 </ul>
-<figure><img src="../img/r-hr-roster.jpg" width="1280" height="1117" alt="HR director read-only roster" loading="lazy"><figcaption>The HR director's roster, read only apart from sick leave. They also have the Patterns, Coverage, Today, Attendance, Medical certificates and Pay rates tabs (not all in this picture).</figcaption></figure>
+<figure><img src="../img/r-hr-roster.jpg" width="1280" height="1117" alt="HR director read-only roster" loading="lazy"><figcaption>The HR director's roster, read only apart from sick leave. They also have the Patterns, Coverage, Today, Attendance and Medical certificates tabs (not all in this picture).</figcaption></figure>
 
 <h3 id="payslips">Payslips</h3>
 <p><b>Staff → Payslips</b> is where a month's pay is entered, issued and printed. Pay itself is worked out outside the system (a monthly salary kept by the accountant), so every amount is typed by hand; the system adds the lines up, keeps the record and prints the slip in the hotel's own layout.</p>
@@ -680,10 +680,10 @@ main mark.hit { outline: 2px solid var(--accent); }
 <p>Not in this version: sending payslips to employees, a bank file, tax or social-security calculation, payroll reports.</p>
 
 <h3 id="users">Users</h3>
-<p><b>Staff → Settings → Users</b> (ADMIN) lists staff by department. Each row has the role, functions (Engineer, Housekeeper, Therapist, HR), fingerprint number, password reset and disable. A person can exist without a login (only on the roster); tick <i>Can sign in</i> to give them email and password. Give <i>Staff (no POS)</i> to people who take no orders.</p>
+<p><b>Staff → Settings → Users</b> (ADMIN) lists staff by department. Each row has the role, <i>Department</i>, functions (Engineer, Housekeeper, Spa therapist, HR director), fingerprint number, password reset and disable. A person can exist without a login (only on the roster); tick <i>Can sign in</i> to give them email and password. Give <i>Staff (no POS)</i> to people who take no orders.</p>
 <div class="grid2">
 <figure><img src="../img/a-users.jpg" width="1280" height="1377" alt="Users list" loading="lazy"><figcaption>Users grouped by department.</figcaption></figure>
-<figure><img src="../img/a-users-new.jpg" width="1280" height="800" alt="New user" loading="lazy"><figcaption>New user: name, optional login, role.</figcaption></figure>
+<figure><img src="../img/a-users-new.jpg" width="1280" height="800" alt="New user" loading="lazy"><figcaption>New user: name, optional login, role, department and functions.</figcaption></figure>
 </div>
 <p><b>Changing an email.</b> Click the address in the person's <i>Login</i> row and type the new one. They are signed out and sign in with the new email; the password stays. An address somebody else uses is refused.</p>
 <p>An administrator cannot change their own role or disable themselves. A deactivated employee gets no new shifts, disappears from the Today board and loses the Telegram link; their history stays.</p>
@@ -784,7 +784,7 @@ Reason: Family visiting from Bangkok
 <p>Room money on the dashboard is <b>money actually recorded</b> at the desk (folio payments), never a sum of booking prices. Room charges are shown separately because they are not money in hand until the guest pays at check-out.</p>
 
 <h3 id="reports-tabs">Reports</h3>
-<p><b>Reports → Reports</b> (MANAGER+) has one tab per report. Room reports count every night of every booking that is not cancelled and not marked no-show; room revenue is the agreed price, not money collected.</p>
+<p><b>Reports → Reports</b> (MANAGER+) has one tab per report. Room reports count every night of every booking that is not cancelled and not marked no-show; room revenue is the agreed price, not money collected. Reports with a period have buttons for <span class="ui">Today</span>, <span class="ui">Last 7 days</span>, <span class="ui">This month</span> and <span class="ui">Last month</span> beside the dates.</p>
 <div class="tbl"><table>
 <tr><th>Tab</th><th>Shows</th></tr>
 <tr><td>Manager report</td><td>One night compared with the same date last year: room statistics (rooms, out of order, occupied, complimentary, occupancy, ADR, RevPAR), guests, booking counts, revenue and tomorrow's forecast.</td></tr>
@@ -866,7 +866,7 @@ Reason: Family visiting from Bangkok
 <p>Staff should know what guests see, because guests will ask about it.</p>
 <ul>
   <li><b>Website booking.</b> A guest picks dates, sees the server's price for the whole stay and sends a request. It arrives as <b>Tentative</b> and needs confirming at the desk within 2 business days. Up to eight attempts per hour per visitor. If the guest's connection drops, sending the same request again does not make a second booking; the same goes for room service and orders from the table's QR code.</li>
-  <li><b>Guest account.</b> Registration with email verification; <i>Forgot password?</i> is on the guest sign-in page. The account shows the guest's bookings with the booking number (the same <i>#</i> and eight characters staff see), the number of guests, what <i>Requested</i>, <i>Confirmed</i> or <i>Paid</i> means and the hotel's phone and email. It also lets them order room service and book the gym while checked in.</li>
+  <li><b>Guest account.</b> Registration with email verification; <i>Forgot password?</i> is on the guest sign-in page. The account shows the guest's bookings with the booking number (the same <i>#</i> and eight characters staff see), the number of guests, what <i>Requested</i>, <i>Confirmed</i> or <i>Paid</i> means, what is left to pay with everything charged to the room, and the hotel's phone and email. While the guest is in the house it shows their room number too. It also lets them order room service and book the gym while checked in.</li>
   <li><b>Room service and table QR.</b> The guest chooses dishes and quantities, adds a note if needed (<i>no onions</i>) and presses <i>Send order</i>; nothing is ordered before that. The order appears on the POS and prints in the kitchen and bar at once. Room service also shows <i>Your orders this stay</i> with each order's status and total. If there is no active printer, the guest is asked to tell a member of staff.</li>
 </ul>
 <div class="grid2">
@@ -890,14 +890,14 @@ Reason: Family visiting from Bangkok
 <tr><td>Manual price on a new booking, back-dated booking</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Prices, room blocks, room types, menu, tables, printers</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Roster grid and shift codes, linking Telegram</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
-<tr><td>Attendance, Today board, patterns, coverage, sick leave and certificates, shift requests, pay rates (also the HR director)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+<tr><td>Attendance, Today board, patterns, coverage, sick leave and certificates, shift requests, payslips (also the HR director)</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 <tr><td>Fingerprint terminals, notification log, correcting a day's attendance</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 <tr><td>Booking tracker: view, targets and baseline, weekly review notes, Excel export</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Reports, History, shift history, order history, CSV exports</td><td class="c no">—</td><td class="c no">—</td><td class="c part">own shift</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Lighting control</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
 <tr><td>Users, settings pages (including Tax rates), schedule import, device setup</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td></tr>
 </table></div>
-<p>Job functions add to this: ENGINEER reports problems and closes tasks, HOUSEKEEPER opens Housekeeping and marks rooms clean or dirty, THERAPIST reads the spa schedule, HR reads the roster, attendance and pay rates, handles sick leave and decides shift requests.</p>
+<p>Job functions add to this: ENGINEER reports problems and closes tasks, HOUSEKEEPER opens Housekeeping and marks rooms clean or dirty, THERAPIST reads the spa schedule, HR reads the roster and attendance, makes payslips, handles sick leave and decides shift requests.</p>
 
 <h2 id="limits"><span class="num">12</span>What the system deliberately does not do</h2>
 <ul>
